@@ -37,9 +37,6 @@
 <a href="https://github.com/GrafeoDB/grafeo-web"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-web-dark.svg"><img alt="grafeo-web" src="assets/repo-grafeo-web-light.svg"></picture></a>
 <a href="https://github.com/GrafeoDB/grafeo-server"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-server-dark.svg"><img alt="grafeo-server" src="assets/repo-grafeo-server-light.svg"></picture></a>
 <a href="https://github.com/GrafeoDB/grafeo-cuda"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-cuda-dark.svg"><img alt="grafeo-cuda" src="assets/repo-grafeo-cuda-light.svg"></picture></a>
-<a href="https://github.com/GrafeoDB/graph-bench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-graph-bench-dark.svg"><img alt="graph-bench" src="assets/repo-graph-bench-light.svg"></picture></a>
-<a href="https://github.com/GrafeoDB/boltr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-boltr-dark.svg"><img alt="boltr" src="assets/repo-boltr-light.svg"></picture></a>
-<a href="https://github.com/GrafeoDB/gql-wire-protocol"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-gwp-dark.svg"><img alt="gwp" src="assets/repo-gwp-light.svg"></picture></a>
 </p>
 
 <a href="https://grafeo.ai">

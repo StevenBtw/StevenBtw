@@ -59,8 +59,7 @@ GROUPS = (
     Group(
         "grafeo", "grafeo", "Embedded · server · browser", "Grafeo",
         "A graph & vector database in Rust, built for speed and low memory use.",
-        repos("GrafeoDB", "grafeo", "grafeo-web", "grafeo-server", "grafeo-cuda", "graph-bench", "boltr")
-        + (Repo("gwp", "GrafeoDB/gql-wire-protocol"),),
+        repos("GrafeoDB", "grafeo", "grafeo-web", "grafeo-server", "grafeo-cuda"),
         "https://grafeo.dev", "instrument-500", "instrument", "jetbrains-mono",
     ),
     Group(
