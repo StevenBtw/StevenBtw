@@ -14,11 +14,17 @@ from dataclasses import replace
 from pathlib import Path
 
 from visuals import THEMES, document, frame, marks, px, tokens
-from visuals.projects import GROUPS, Group, _beam_gradient, _body, _case, _mark, _name, _wrap, eyebrow_style
+from visuals.projects import GROUPS, Group, _beam_gradient, _body, _case, _mark, _name, _wrap, eyebrow_style, repos
 from visuals.readme import DARK, NARROW, NARROW_DARK
 from visuals.type import Typesetter
 
-BY_KEY = {g.key: g for g in GROUPS}
+# kosmeo has a README header but no slot on the profile banner (yet), so its group lives here, not in GROUPS.
+KOSMEO = Group(
+    "kosmeo", "kosmeo", "Graph layout", "kosmeo",
+    "Graph layout for node-link views, in Rust, WebAssembly and Python.",
+    repos("GrafeoDB", "kosmeo"), "https://kosmeo.dev", "instrument-500", "instrument", "jetbrains-mono",
+)
+BY_KEY = {g.key: g for g in GROUPS} | {KOSMEO.key: KOSMEO}
 
 # (repo, project group, eyebrow, name, tagline)
 HEADERS = [
@@ -56,6 +62,7 @@ HEADERS = [
         "Interactive ArchiMate model viewer for Python notebooks.",
     ),
     ("solvor", "solvor", "Optimization", "solvOR", "Pure Python optimization solvers, each in one readable file."),
+    ("kosmeo", "kosmeo", "Graph layout", "kosmeo", "Graph layout for node-link views, in Rust, WebAssembly and Python."),
 ]
 
 # Where each repo lives on GitHub (owner/name), for the README snippet's URLs.
@@ -70,6 +77,7 @@ REPO_PATHS = {
     "anywidget-vector": "GrafeoDB/anywidget-vector",
     "anywidget-archimate": "StevenBtw/anywidget-archimate",
     "solvor": "StevenBtw/solvOR",
+    "kosmeo": "GrafeoDB/kosmeo",
 }
 
 VARIANTS = {"": 800, "-narrow": 400}

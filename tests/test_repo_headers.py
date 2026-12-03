@@ -46,7 +46,8 @@ def test_each_widget_header_has_its_own_mark():
 
 
 def test_every_group_still_has_a_header_or_banner_key():
-    assert {key for _, key, *_ in HEADERS} <= {g.key for g in GROUPS}
+    assert {key for _, key, *_ in HEADERS} <= set(BY_KEY)
+    assert {g.key for g in GROUPS} <= set(BY_KEY)
 
 
 def test_every_header_has_a_narrow_version():
@@ -65,3 +66,15 @@ def test_the_readme_snippet_switches_on_width_and_theme():
         assert f"{base}/{variant}.svg" in html
     assert html.index("narrow-dark") < html.index("narrow-light") < html.index('"' + base + "/header-dark")
     assert 'alt="anywidget-archimate: Interactive ArchiMate model viewer for Python notebooks."' in html
+
+
+def test_kosmeo_header_draws_the_k_in_kosmeos_colours():
+    from visuals.repo_headers import snippet
+
+    row = next(h for h in HEADERS if h[0] == "kosmeo")
+    group = replace(BY_KEY[row[1]], eyebrow=row[2], name=row[3], tagline=row[4])
+    for theme in THEMES:
+        svg = render_repo_header("kosmeo", group, theme)
+        assert "M36 24 L36 76 M36 50 L66 24 M36 50 L66 76" in svg, theme  # the K, not Grafeo's G
+        assert tokens("kosmeo")[theme]["link"] in svg, theme  # the small mark's teal K
+    assert "https://raw.githubusercontent.com/GrafeoDB/kosmeo/main/.github/readme/header-dark.svg" in snippet("kosmeo")

@@ -209,6 +209,8 @@ def _mark(group: Group, theme: str, t: dict[str, str], x: float, y: float, size:
         return mark(f"grafeo-mark-64-{theme}.svg", x, y, size, size)
     if group.project == "deriva":
         return mark(f"deriva-{theme}.svg", x, y, size, size)
+    if group.project == "kosmeo":  # the K on Grafeo's lace, in kosmeo's teal
+        return mark(f"kosmeo-mark-64-{theme}.svg", x, y, size, size)
     if group.key == "solvor":  # level sets, a search stepping in, the optimum in gold
         return marks.solvor(t, x, y, size)
     return marks.trio(t, x, y, size)  # the anywidgets: graph, vector and ArchiMate in one slot
