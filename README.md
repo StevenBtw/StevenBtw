@@ -29,7 +29,7 @@
   <source media="(max-width: 556px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 844px) and (prefers-color-scheme: dark)" srcset="assets/project-grafeo-narrow-dark.svg">
   <source media="(max-width: 556px), (min-width: 768px) and (max-width: 844px)" srcset="assets/project-grafeo-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/project-grafeo-dark.svg">
-  <img alt="Grafeo: A graph &amp; vector database in Rust, built for speed and low memory use, with bindings for Python, Node.js, Go, C, C# and Dart." src="assets/project-grafeo-light.svg" width="100%">
+  <img alt="Grafeo: A graph &amp; vector database in Rust, built for speed and low memory use." src="assets/project-grafeo-light.svg" width="100%">
 </picture>
 </a>
 <p>
@@ -47,7 +47,7 @@
   <source media="(max-width: 556px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 844px) and (prefers-color-scheme: dark)" srcset="assets/project-grafeo-ai-narrow-dark.svg">
   <source media="(max-width: 556px), (min-width: 768px) and (max-width: 844px)" srcset="assets/project-grafeo-ai-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/project-grafeo-ai-dark.svg">
-  <img alt="Grafeo AI: A memory layer for AI agents, an MCP server and integrations for LangChain and LlamaIndex." src="assets/project-grafeo-ai-light.svg" width="100%">
+  <img alt="Grafeo AI: Memory for AI agents, an MCP server and LangChain and LlamaIndex integrations." src="assets/project-grafeo-ai-light.svg" width="100%">
 </picture>
 </a>
 <p>
@@ -55,6 +55,18 @@
 <a href="https://github.com/GrafeoDB/grafeo-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-mcp-dark.svg"><img alt="grafeo-mcp" src="assets/repo-grafeo-mcp-light.svg"></picture></a>
 <a href="https://github.com/GrafeoDB/grafeo-langchain"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-langchain-dark.svg"><img alt="grafeo-langchain" src="assets/repo-grafeo-langchain-light.svg"></picture></a>
 <a href="https://github.com/GrafeoDB/grafeo-llamaindex"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-llamaindex-dark.svg"><img alt="grafeo-llamaindex" src="assets/repo-grafeo-llamaindex-light.svg"></picture></a>
+</p>
+
+<a href="https://kosmeo.dev">
+<picture>
+  <source media="(max-width: 556px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 844px) and (prefers-color-scheme: dark)" srcset="assets/project-kosmeo-narrow-dark.svg">
+  <source media="(max-width: 556px), (min-width: 768px) and (max-width: 844px)" srcset="assets/project-kosmeo-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-kosmeo-dark.svg">
+  <img alt="Kosmeo: Graph layout for node-link views, in Rust, WebAssembly and Python." src="assets/project-kosmeo-light.svg" width="100%">
+</picture>
+</a>
+<p>
+<a href="https://github.com/GrafeoDB/kosmeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-kosmeo-dark.svg"><img alt="kosmeo" src="assets/repo-kosmeo-light.svg"></picture></a>
 </p>
 
 <picture>

@@ -221,3 +221,23 @@ def test_header_carries_the_subtitle_between_greeting_and_rule(width):
     greet_y = max(float(g.get("data-y")) for g in root.iter(f"{SVG}g") if g.get("class") == "greeting")
     rule_y = float(re.search(r'<path d="M0 ([\d.]+)H', svg).group(1))
     assert greet_y < sub_y < rule_y
+
+
+def test_kosmeo_has_its_own_banner_after_grafeo_ai():
+    keys = [g.key for g in GROUPS]
+    assert keys.index("kosmeo") == keys.index("grafeo-ai") + 1
+    kosmeo = next(g for g in GROUPS if g.key == "kosmeo")
+    assert kosmeo.url == "https://kosmeo.dev"
+    assert [r.path for r in kosmeo.repos] == ["GrafeoDB/kosmeo"]
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "assets/project-kosmeo-dark.svg" in readme and "assets/repo-kosmeo-light.svg" in readme
+
+
+@pytest.mark.parametrize("variant, height", [("", 132), ("-narrow", 144)])
+def test_every_banner_has_derivas_height(variant, height):
+    # one tagline line on desktop, two on phones: Steven's standard, set by Deriva's banner
+    width = BANNER_VARIANTS[variant]
+    for group in GROUPS:
+        for theme in THEMES:
+            svg = render_banner(group, theme, width)
+            assert f'height="{height}"' in svg.split(">", 1)[0], f"{group.key} {variant or 'wide'} {theme}"
