@@ -30,7 +30,7 @@ def main(root: Path = ROOT) -> None:
             for suffix, width in BANNER_VARIANTS.items():
                 written.append(assets / f"project-{group.key}{suffix}-{theme}.svg")
                 written[-1].write_text(render_banner(group, theme, width), encoding="utf-8")
-            for repo in group.repos:
+            for repo in group.repos if group.chips else ():
                 written.append(assets / f"repo-{repo.key}-{theme}.svg")
                 written[-1].write_text(render_chip(group, repo, theme), encoding="utf-8")
     update(root / "README.md")

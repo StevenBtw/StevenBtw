@@ -44,7 +44,7 @@ def chips(group: Group) -> str:
 
 
 def section() -> str:
-    return "\n\n".join(f"{banner(g)}\n{chips(g)}" for g in GROUPS)
+    return "\n\n".join(f"{banner(g)}\n{chips(g)}" if g.chips else banner(g) for g in GROUPS)
 
 
 DOWNLOADS_START = "<!-- downloads:start (written daily by: uv run python -m downloads) -->"

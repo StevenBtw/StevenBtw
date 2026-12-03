@@ -121,10 +121,12 @@ def test_banners_link_to_websites_and_chips_to_repos():
         else:  # no website: the banner is no link, only its chips are
             assert banner_start in block and f'">\n{banner_start}' not in block
         assert f"project-{group.key}-light.svg" in block
-        for repo in group.repos:
-            assert f'<a href="https://github.com/{repo.path}"><picture>' in block
-            assert f"repo-{repo.key}-light.svg" in block
-    assert {g.url for g in GROUPS} >= {"https://grafeo.dev", "https://grafeo.ai", "https://deriva.dev", "https://solvor.ai"}
+        for repo in group.repos:  # chips only where the banner has them
+            assert (f'<a href="https://github.com/{repo.path}"><picture>' in block) == group.chips
+        if not group.chips:  # the banner itself links to the repo
+            assert group.url == group.repos[0].url
+    assert {g.url for g in GROUPS} >= {"https://grafeo.dev", "https://grafeo.ai"}
+    assert {g.key for g in GROUPS if not g.chips} == {"deriva", "kosmeo", "solvor"}
 
 
 def test_downloads_box_closes_the_page_with_a_linked_chip_per_registry():
@@ -227,10 +229,10 @@ def test_kosmeo_has_its_own_banner_after_grafeo_ai():
     keys = [g.key for g in GROUPS]
     assert keys.index("kosmeo") == keys.index("grafeo-ai") + 1
     kosmeo = next(g for g in GROUPS if g.key == "kosmeo")
-    assert kosmeo.url == "https://kosmeo.dev"
+    assert kosmeo.url == "https://github.com/GrafeoDB/kosmeo"  # the banner links to the repo, no chips
     assert [r.path for r in kosmeo.repos] == ["GrafeoDB/kosmeo"]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "assets/project-kosmeo-dark.svg" in readme and "assets/repo-kosmeo-light.svg" in readme
+    assert "assets/project-kosmeo-dark.svg" in readme and "assets/repo-kosmeo-light.svg" not in readme
 
 
 @pytest.mark.parametrize("variant, height", [("", 132), ("-narrow", 144)])
