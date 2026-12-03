@@ -14,17 +14,11 @@ from dataclasses import replace
 from pathlib import Path
 
 from visuals import THEMES, document, frame, marks, px, tokens
-from visuals.projects import GROUPS, Group, _beam_gradient, _body, _case, _mark, _name, _wrap, eyebrow_style, repos
+from visuals.projects import GROUPS, Group, _beam_gradient, _body, _case, _mark, _name, _wrap, eyebrow_style
 from visuals.readme import DARK, NARROW, NARROW_DARK
 from visuals.type import Typesetter
 
-# kosmeo has a README header but no slot on the profile banner (yet), so its group lives here, not in GROUPS.
-KOSMEO = Group(
-    "kosmeo", "kosmeo", "Graph layout", "kosmeo",
-    "Graph layout for node-link views, in Rust, WebAssembly and Python.",
-    repos("GrafeoDB", "kosmeo"), "https://kosmeo.dev", "instrument-500", "instrument", "jetbrains-mono",
-)
-BY_KEY = {g.key: g for g in GROUPS} | {KOSMEO.key: KOSMEO}
+BY_KEY = {g.key: g for g in GROUPS}
 
 # (repo, project group, eyebrow, name, tagline)
 HEADERS = [

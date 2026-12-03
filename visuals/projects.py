@@ -58,16 +58,23 @@ GROUPS = (
     ),
     Group(
         "grafeo", "grafeo", "Embedded · server · browser", "Grafeo",
-        "A graph & vector database in Rust, built for speed and low memory use, with bindings for Python, Node.js, Go, C, C# and Dart.",
+        "A graph & vector database in Rust, built for speed and low memory use.",
         repos("GrafeoDB", "grafeo", "grafeo-web", "grafeo-server", "grafeo-cuda", "graph-bench", "boltr")
         + (Repo("gwp", "GrafeoDB/gql-wire-protocol"),),
         "https://grafeo.dev", "instrument-500", "instrument", "jetbrains-mono",
     ),
     Group(
         "grafeo-ai", "grafeo-ai", "Hybrid memory for AI", "Grafeo AI",
-        "A memory layer for AI agents, an MCP server and integrations for LangChain and LlamaIndex.",
+        "Memory for AI agents, an MCP server and LangChain and LlamaIndex integrations.",
         repos("GrafeoDB", "grafeo-memory", "grafeo-mcp", "grafeo-langchain", "grafeo-llamaindex"),
         "https://grafeo.ai", "instrument-500", "instrument", "jetbrains-mono", beam=True,
+    ),
+    Group(
+        "kosmeo", "kosmeo", "Graph layout", "Kosmeo",
+        "Graph layout for node-link views, in Rust, WebAssembly and Python.",
+        repos("GrafeoDB", "kosmeo"),
+        "https://github.com/GrafeoDB/kosmeo",  # the repo until kosmeo.dev is live
+        "instrument-500", "instrument", "jetbrains-mono",
     ),
     Group(
         "anywidgets", "anywidgets", "Notebook widgets", "anywidgets",
@@ -83,6 +90,8 @@ GROUPS = (
 )
 
 VARIANTS = {"": 800, "-narrow": 400}
+# Every banner is as tall as this many tagline lines (Deriva's height): one on desktop, two on phones.
+ROWS = {800: 1, 400: 2}
 
 
 def render_banner(group: Group, theme: str, width: int = 800) -> str:
@@ -113,7 +122,7 @@ def render_banner(group: Group, theme: str, width: int = 800) -> str:
     lines = _wrap(group, body_size, avail)
     for i, line in enumerate(lines):
         parts.append(_body(group, ts, line, lines_x, line_y + i * body_size * 1.5, body_size, muted))
-    height = round(line_y + (len(lines) - 1) * body_size * 1.5 + pad)
+    height = round(line_y + (max(len(lines), ROWS.get(width, 1)) - 1) * body_size * 1.5 + pad)
     if has_mark:
         mark_y = (height - mark_size) / 2 if wide else pad
         parts.insert(0, _mark(group, theme, t, pad, mark_y, mark_size))
