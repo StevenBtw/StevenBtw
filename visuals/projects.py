@@ -1,8 +1,7 @@
 """One banner per project group, each in that project's own identity: its typefaces, tokens and mark.
 
 The banners are static (the bonsai is the page's one moving element). A README image can only be one link, so
-the banner links to the project's website and each repo gets its own chip under it, linking to the repo. A
-project with chips=False has no chips: its banner links straight to its repo.
+the banner links to the project's website and each repo gets its own chip under it, linking to the repo.
 """
 
 from __future__ import annotations
@@ -49,15 +48,13 @@ class Group:
     mono: str
     label: str | None = None  # face for the eyebrow in sentence case; None = the mono face in uppercase
     beam: bool = False  # a static gradient rule on the top edge, in the identity's effect colours
-    chips: bool = True  # False: no repo chips under the banner; the banner itself links to the repo (url)
 
 
 GROUPS = (
     Group(
         "deriva", "deriva", "Architecture", "Deriva",
         "ArchiMate model derivation. A research project.",
-        repos("StevenBtw", "deriva"), "https://github.com/StevenBtw/deriva", "stix-500", "stix", "plex-mono",
-        chips=False,
+        repos("StevenBtw", "deriva"), "https://deriva.dev", "stix-500", "stix", "plex-mono",
     ),
     Group(
         "grafeo", "grafeo", "Embedded · server · browser", "Grafeo",
@@ -76,8 +73,8 @@ GROUPS = (
         "kosmeo", "kosmeo", "Graph layout", "Kosmeo",
         "Graph layout for node-link views, in Rust, WebAssembly and Python.",
         repos("GrafeoDB", "kosmeo"),
-        "https://github.com/GrafeoDB/kosmeo",
-        "instrument-500", "instrument", "jetbrains-mono", chips=False,
+        "https://kosmeo.dev",
+        "instrument-500", "instrument", "jetbrains-mono",
     ),
     Group(
         "anywidgets", "anywidgets", "Notebook widgets", "anywidgets",
@@ -88,8 +85,7 @@ GROUPS = (
     Group(
         "solvor", "solvor", "Optimization", "solvOR",
         "Pure Python optimization solvers, plus OR solver benchmarking.",
-        repos("StevenBtw", "solvOR", "benchmORk"), "https://github.com/StevenBtw/solvOR", None, "redhat-text",
-        "redhat-mono", chips=False,
+        repos("StevenBtw", "solvOR", "benchmORk"), "https://solvor.ai", None, "redhat-text", "redhat-mono",
     ),
 )
 
