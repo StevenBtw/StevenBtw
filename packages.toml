@@ -1,7 +1,8 @@
 # Packages counted on the profile downloads card.
 # Only list packages people install directly.
 # the per-platform npm binaries (@grafeo-db/js-linux-x64-gnu, ...) are not, because
-# the main package pulls those in.
+# the main package pulls those in. Internal crates (kosmeo-core, grafeo-cuda-core, ...) are not either;
+# grafeo-core is the one exception.
 
 pypi = [
   "grafeo",
@@ -10,13 +11,15 @@ pypi = [
   "grafeo-langchain",
   "grafeo-llamaindex",
   "grafeo-cuda",
+  "grafeo-datasets",
+  "kosmeo",
   "anywidget-graph",
   "anywidget-vector",
   "anywidget-archimate",
   "solvor",
   "gwp-py",
 ]
-crates = ["grafeo", "grafeo-core", "grafeo-cli", "boltr", "gwp"]
+crates = ["grafeo", "grafeo-core", "grafeo-cli", "boltr", "gwp", "kosmeo", "gitbonsai"]
 docker = ["grafeo/grafeo-server"]
 nuget = ["Grafeo"]
 npm = [
@@ -25,7 +28,11 @@ npm = [
   "@grafeo-db/wasm-lite",
   "@grafeo-db/web",
   "@grafeo-db/cli",
+  "@grafeo-db/ui",
+  "@grafeo-db/datasets",
+  "kosmeo",
   "gwp-js",
 ]
-github = ["GrafeoDB/grafeo"]  # release archives of the grafeo CLI; checksum files are not counted
+# Release archives; checksum files are not counted. gitbonsai's include the profile workflow's own daily download.
+github = ["GrafeoDB/grafeo", "StevenBtw/gitbonsai"]
 pubdev = ["grafeo"]  # pub.dev only reports the last 30 days
