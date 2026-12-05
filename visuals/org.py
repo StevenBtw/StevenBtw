@@ -17,7 +17,7 @@ from visuals import THEMES, document, frame, px, tokens
 from visuals.projects import GROUPS, Group, _body, _mark, _wrap
 from visuals.readme import DARK, NARROW, NARROW_DARK, _replace
 from visuals.repo_headers import HEADERS, VARIANTS, WIDGET_MARKS
-from visuals.type import Typesetter, measure
+from visuals.type import Typesetter
 
 START = "<!-- org-repos:start (generated in StevenBtw/StevenBtw by: uv run python -m visuals.org) -->"
 END = "<!-- org-repos:end -->"
@@ -31,23 +31,73 @@ TAGLINES = {repo: tagline for repo, _, _, _, tagline in HEADERS}
 ORG = {
     "grafeo": [
         ("grafeo", "GrafeoDB/grafeo", None, "uv add grafeo"),
-        ("grafeo-web", "GrafeoDB/grafeo-web", "Grafeo in the browser through WebAssembly, with IndexedDB persistence. No backend.", "npm install @grafeo-db/web"),
-        ("grafeo-server", "GrafeoDB/grafeo-server", "Grafeo as a server: REST, GQL Wire Protocol and Bolt in one Rust binary.", "docker pull grafeo/grafeo-server"),
-        ("grafeo-cuda", "GrafeoDB/grafeo-cuda", "Graph algorithms on the GPU: triangle counting, BFS, PageRank and k-truss.", None),
-        ("graph-ui", "GrafeoDB/graph-ui", "React parts for the Grafeo apps: workbench, query editor, graph view in 2D and 3D.", "npm install @grafeo-db/ui"),
-        ("graph-bench", "GrafeoDB/graph-bench", "Embedded graph databases head to head; every answer is checked before it is timed.", None),
-        ("boltr", "GrafeoDB/boltr", "The Bolt v5 wire protocol in pure Rust, so Neo4j drivers can connect.", "cargo add boltr"),
-        ("gwp", "GrafeoDB/gql-wire-protocol", "A gRPC wire protocol for GQL (ISO/IEC 39075), with clients in 5 languages.", "cargo add gwp"),
+        (
+            "grafeo-web",
+            "GrafeoDB/grafeo-web",
+            "Grafeo in the browser through WebAssembly, with IndexedDB persistence. No backend.",
+            "npm install @grafeo-db/web",
+        ),
+        (
+            "grafeo-server",
+            "GrafeoDB/grafeo-server",
+            "Grafeo as a server: REST, GQL Wire Protocol and Bolt in one Rust binary.",
+            "docker pull grafeo/grafeo-server",
+        ),
+        (
+            "grafeo-cuda",
+            "GrafeoDB/grafeo-cuda",
+            "Graph algorithms on the GPU: triangle counting, BFS, PageRank and k-truss.",
+            None,
+        ),
+        (
+            "graph-ui",
+            "GrafeoDB/graph-ui",
+            "React parts for the Grafeo apps: workbench, query editor, graph view in 2D and 3D.",
+            "npm install @grafeo-db/ui",
+        ),
+        (
+            "graph-bench",
+            "GrafeoDB/graph-bench",
+            "Embedded graph databases head to head; every answer is checked before it is timed.",
+            None,
+        ),
+        (
+            "boltr",
+            "GrafeoDB/boltr",
+            "The Bolt v5 wire protocol in pure Rust, so Neo4j drivers can connect.",
+            "cargo add boltr",
+        ),
+        (
+            "gwp",
+            "GrafeoDB/gql-wire-protocol",
+            "A gRPC wire protocol for GQL (ISO/IEC 39075), with clients in 5 languages.",
+            "cargo add gwp",
+        ),
     ],
     "grafeo-ai": [
         ("grafeo-memory", "GrafeoDB/grafeo-memory", None, "uv add grafeo-memory"),
         ("grafeo-mcp", "GrafeoDB/grafeo-mcp", None, "uv add grafeo-mcp"),
-        ("grafeo-langchain", "GrafeoDB/grafeo-langchain", None, "uv add grafeo-langchain"),
-        ("grafeo-llamaindex", "GrafeoDB/grafeo-llamaindex", None, "uv add grafeo-llamaindex"),
+        (
+            "grafeo-langchain",
+            "GrafeoDB/grafeo-langchain",
+            None,
+            "uv add grafeo-langchain",
+        ),
+        (
+            "grafeo-llamaindex",
+            "GrafeoDB/grafeo-llamaindex",
+            None,
+            "uv add grafeo-llamaindex",
+        ),
     ],
     "anywidgets": [
         ("anywidget-graph", "GrafeoDB/anywidget-graph", None, "uv add anywidget-graph"),
-        ("anywidget-vector", "GrafeoDB/anywidget-vector", None, "uv add anywidget-vector"),
+        (
+            "anywidget-vector",
+            "GrafeoDB/anywidget-vector",
+            None,
+            "uv add anywidget-vector",
+        ),
     ],
     "kosmeo": [
         ("kosmeo", "GrafeoDB/kosmeo", None, "uv add kosmeo"),
@@ -64,7 +114,14 @@ def rows():
             yield BY_KEY[key], name, path, desc or TAGLINES[name], install
 
 
-def render_row(group: Group, repo: str, desc: str, install: str | None, theme: str, width: int = 800) -> str:
+def render_row(
+    group: Group,
+    repo: str,
+    desc: str,
+    install: str | None,
+    theme: str,
+    width: int = 800,
+) -> str:
     """Mark, repo name in the project's mono, the description in its body face; the install command on the
     right (wide) or as a last line (narrow)."""
     t = tokens(group.project)[theme]
@@ -73,22 +130,53 @@ def render_row(group: Group, repo: str, desc: str, install: str | None, theme: s
     pad, mark_size, body_size = 16, (36 if wide else 32), 14
     text_x = pad + mark_size + 16
     name_y = pad + 14
-    install_w = measure(group.mono, install, 12) + 24 if install and wide else 0
-    lines = _wrap(replace(group, tagline=desc), body_size, width - text_x - pad - install_w)
-    parts = [ts.text(group.mono, repo, text_x, name_y, 15, t["foreground"], role="repo")]
+    lines = _wrap(
+        replace(group, tagline=desc), body_size, width - text_x - pad
+    )  # the install sits on the name line
+    parts = [
+        ts.text(group.mono, repo, text_x, name_y, 15, t["foreground"], role="repo")
+    ]
     y = name_y + 24
     for i, line in enumerate(lines):
-        parts.append(_body(group, ts, line, text_x, y + i * 21, body_size, t["muted-foreground"]))
+        parts.append(
+            _body(group, ts, line, text_x, y + i * 21, body_size, t["muted-foreground"])
+        )
     last = y + (len(lines) - 1) * 21
     if install and wide:
-        parts.append(ts.text(group.mono, install, width - pad, name_y, 12, t["muted-foreground"], anchor="end", role="install"))
+        parts.append(
+            ts.text(
+                group.mono,
+                install,
+                width - pad,
+                name_y,
+                12,
+                t["muted-foreground"],
+                anchor="end",
+                role="install",
+            )
+        )
     elif install:
         last += 21
-        parts.append(ts.text(group.mono, install, text_x, last, 12, t["muted-foreground"], role="install"))
+        parts.append(
+            ts.text(
+                group.mono,
+                install,
+                text_x,
+                last,
+                12,
+                t["muted-foreground"],
+                role="install",
+            )
+        )
     height = round(last + pad + 5)
     draw = WIDGET_MARKS.get(repo)
     mark_y = (height - mark_size) / 2
-    parts.insert(0, draw(t, pad, mark_y, mark_size) if draw else _mark(group, theme, t, pad, mark_y, mark_size))
+    parts.insert(
+        0,
+        draw(t, pad, mark_y, mark_size)
+        if draw
+        else _mark(group, theme, t, pad, mark_y, mark_size),
+    )
     parts.insert(0, frame(width, height, t["border-strong"], px(t["radius-box"])))
     return document(width, height + GAP, f"{repo}: {desc}", "".join(parts), ts.defs())
 
@@ -109,9 +197,18 @@ def section() -> str:
     out = []
     for key, repos in ORG.items():
         group = BY_KEY[key]
-        out.append(f"### [{group.name}]({group.url})" if group.url else f"### {group.name}")
+        out.append(
+            f"### [{group.name}]({group.url})" if group.url else f"### {group.name}"
+        )
         # One paragraph per project, so GitHub's paragraph margin falls between projects, not between rows.
-        out.append("<p>\n" + "\n".join(picture(name, path, desc or TAGLINES[name]) for name, path, desc, _ in repos) + "\n</p>")
+        out.append(
+            "<p>\n"
+            + "\n".join(
+                picture(name, path, desc or TAGLINES[name])
+                for name, path, desc, _ in repos
+            )
+            + "\n</p>"
+        )
     return "\n\n".join(out)
 
 
@@ -122,10 +219,17 @@ def main(org: Path) -> None:
         for theme in THEMES:
             for suffix, width in VARIANTS.items():
                 path = assets / f"row-{name}{suffix}-{theme}.svg"
-                path.write_text(render_row(group, name, desc, install, theme, width), encoding="utf-8", newline="\n")
+                path.write_text(
+                    render_row(group, name, desc, install, theme, width),
+                    encoding="utf-8",
+                    newline="\n",
+                )
                 print("wrote", path)
     readme = org / "profile" / "README.md"
-    readme.write_text(_replace(readme.read_text(encoding="utf-8"), START, END, section()), encoding="utf-8")
+    readme.write_text(
+        _replace(readme.read_text(encoding="utf-8"), START, END, section()),
+        encoding="utf-8",
+    )
     print("updated", readme)
 
 
