@@ -110,7 +110,8 @@ def section() -> str:
     for key, repos in ORG.items():
         group = BY_KEY[key]
         out.append(f"### [{group.name}]({group.url})" if group.url else f"### {group.name}")
-        out += [picture(name, path, desc or TAGLINES[name]) for name, path, desc, _ in repos]
+        # One paragraph per project, so GitHub's paragraph margin falls between projects, not between rows.
+        out.append("<p>\n" + "\n".join(picture(name, path, desc or TAGLINES[name]) for name, path, desc, _ in repos) + "\n</p>")
     return "\n\n".join(out)
 
 
