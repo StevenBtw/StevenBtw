@@ -228,7 +228,7 @@ def test_kosmeo_has_its_own_banner_after_grafeo_ai():
     assert keys.index("kosmeo") == keys.index("grafeo-ai") + 1
     kosmeo = next(g for g in GROUPS if g.key == "kosmeo")
     assert kosmeo.url == "https://kosmeo.dev"
-    assert [r.path for r in kosmeo.repos] == ["GrafeoDB/kosmeo"]
+    assert [r.path for r in kosmeo.repos] == ["GrafeoDB/kosmeo", "GrafeoDB/kosmeo/tree/main/view"]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "assets/project-kosmeo-dark.svg" in readme and "assets/repo-kosmeo-light.svg" in readme
 

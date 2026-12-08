@@ -31,6 +31,7 @@ npm = [
   "@grafeo-db/ui",
   "@grafeo-db/datasets",
   "kosmeo",
+  "kosmeo-view",
   "gwp-js",
 ]
 # Release archives; checksum files are not counted. gitbonsai's include the profile workflow's own daily download.

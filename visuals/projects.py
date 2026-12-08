@@ -70,8 +70,8 @@ GROUPS = (
     ),
     Group(
         "kosmeo", "kosmeo", "Graph layout", "Kosmeo",
-        "Graph layout for node-link views, in Rust, WebAssembly and Python.",
-        repos("GrafeoDB", "kosmeo"),
+        "Graph layout for node-link views, in Rust, WebAssembly and Python, plus React views.",
+        repos("GrafeoDB", "kosmeo") + (Repo("kosmeo-view", "GrafeoDB/kosmeo/tree/main/view"),),
         "https://kosmeo.dev",
         "instrument-500", "instrument", "jetbrains-mono",
     ),

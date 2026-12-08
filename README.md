@@ -59,11 +59,12 @@
   <source media="(max-width: 556px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 844px) and (prefers-color-scheme: dark)" srcset="assets/project-kosmeo-narrow-dark.svg">
   <source media="(max-width: 556px), (min-width: 768px) and (max-width: 844px)" srcset="assets/project-kosmeo-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/project-kosmeo-dark.svg">
-  <img alt="Kosmeo: Graph layout for node-link views, in Rust, WebAssembly and Python." src="assets/project-kosmeo-light.svg" width="100%">
+  <img alt="Kosmeo: Graph layout for node-link views, in Rust, WebAssembly and Python, plus React views." src="assets/project-kosmeo-light.svg" width="100%">
 </picture>
 </a>
 <p>
 <a href="https://github.com/GrafeoDB/kosmeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-kosmeo-dark.svg"><img alt="kosmeo" src="assets/repo-kosmeo-light.svg"></picture></a>
+<a href="https://github.com/GrafeoDB/kosmeo/tree/main/view"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-kosmeo-view-dark.svg"><img alt="kosmeo-view" src="assets/repo-kosmeo-view-light.svg"></picture></a>
 </p>
 
 <picture>
