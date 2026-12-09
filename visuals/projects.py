@@ -65,7 +65,8 @@ GROUPS = (
     Group(
         "grafeo-ai", "grafeo-ai", "Hybrid memory for AI", "Grafeo AI",
         "Memory for AI agents, an MCP server and LangChain and LlamaIndex integrations.",
-        repos("GrafeoDB", "grafeo-memory", "grafeo-mcp", "grafeo-langchain", "grafeo-llamaindex"),
+        repos("GrafeoDB", "grafeo-memory", "grafeo-mcp")
+        + (Repo("langchain", "GrafeoDB/grafeo-langchain"), Repo("llamaindex", "GrafeoDB/grafeo-llamaindex")),
         "https://grafeo.ai", "instrument-500", "instrument", "jetbrains-mono", beam=True,
     ),
     Group(

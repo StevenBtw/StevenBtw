@@ -50,8 +50,8 @@
 <p>
 <a href="https://github.com/GrafeoDB/grafeo-memory"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-memory-dark.svg"><img alt="grafeo-memory" src="assets/repo-grafeo-memory-light.svg"></picture></a>
 <a href="https://github.com/GrafeoDB/grafeo-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-mcp-dark.svg"><img alt="grafeo-mcp" src="assets/repo-grafeo-mcp-light.svg"></picture></a>
-<a href="https://github.com/GrafeoDB/grafeo-langchain"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-langchain-dark.svg"><img alt="grafeo-langchain" src="assets/repo-grafeo-langchain-light.svg"></picture></a>
-<a href="https://github.com/GrafeoDB/grafeo-llamaindex"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-grafeo-llamaindex-dark.svg"><img alt="grafeo-llamaindex" src="assets/repo-grafeo-llamaindex-light.svg"></picture></a>
+<a href="https://github.com/GrafeoDB/grafeo-langchain"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-langchain-dark.svg"><img alt="langchain" src="assets/repo-langchain-light.svg"></picture></a>
+<a href="https://github.com/GrafeoDB/grafeo-llamaindex"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-llamaindex-dark.svg"><img alt="llamaindex" src="assets/repo-llamaindex-light.svg"></picture></a>
 </p>
 
 <a href="https://kosmeo.dev">

@@ -77,7 +77,8 @@ jobs:
         if: steps.gitbonsai.outputs.ready == 'true' || steps.built.outputs.ready == 'true'
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ github.token }}
+          # The workflow token can't see contributions to GrafeoDB repos; BONSAI_TOKEN (a read-only PAT) can.
+          GH_TOKEN: ${{ secrets.BONSAI_TOKEN || github.token }}
         run: |
           /tmp/gb/gitbonsai collect StevenBtw --output /tmp/gb/snapshot.json
           /tmp/gb/gitbonsai render /tmp/gb/snapshot.json --output-dir /tmp/gb/out
