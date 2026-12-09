@@ -138,7 +138,7 @@ def test_downloads_box_closes_the_page_with_a_linked_chip_per_registry():
     order = [readme.index(m) for m in (END, "## Package downloads", DOWNLOADS_START, DOWNLOADS_END, "## gitbonsai", "assets/bonsai-light.svg")]
     assert order == sorted(order)
     hrefs = re.findall(r'<a href="([^"]+)"><picture><source [^>]*srcset="assets/registry-', block)
-    assert hrefs == [PAGES[key] for key in SLOTS]  # chips in slot order, each to its registry page
+    assert sorted(hrefs) == sorted(PAGES[key] for key in SLOTS)  # a chip per registry, each to its registry page
     assert "<a href" not in block.split("<p>", 1)[0]  # the box itself is no link
     assert re.search(r'alt="Package downloads in the last 30 days: [\d.]+[KMB]? across nine registries\.', block)
     chip = r'alt="[^"]+: (?:[\d.]+[KMB]? downloads in the last 30 days|no 30-day number yet)"'  # the latter: a new registry

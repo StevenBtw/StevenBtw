@@ -52,11 +52,11 @@ DOWNLOADS_END = "<!-- downloads:end -->"
 
 
 def downloads_section(stats: list) -> str:
-    """The downloads box (no link: its numbers are the content) and one chip per registry, in slot order, each
+    """The downloads box (no link: its numbers are the content) and one chip per registry, most downloads first, each
     linking to that registry's page. The alt texts carry the same numbers as the images, so the weekly run
     rewrites this block together with the SVGs."""
     from downloads.registries import PAGES
-    from downloads.render import box_alt, chip_alt, in_slot_order
+    from downloads.render import box_alt, chip_alt, in_card_order
 
     name = "assets/downloads"
     box = (
@@ -70,7 +70,7 @@ def downloads_section(stats: list) -> str:
     lines = [
         f'<a href="{PAGES[s.key]}"><picture><source media="{DARK}" srcset="assets/registry-{s.key}-dark.svg">'
         f'<img alt="{escape(chip_alt(s))}" src="assets/registry-{s.key}-light.svg"></picture></a>'
-        for s in in_slot_order(stats)
+        for s in in_card_order(stats)
     ]
     return box + "\n<p>\n" + "\n".join(lines) + "\n</p>"
 

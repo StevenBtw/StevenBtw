@@ -27,9 +27,9 @@ BAR_HEIGHT = 8
 BAR_GAP = 2  # unfilled: GitHub's page shows through, since the box has no fill
 MIN_SEGMENT = 2.0
 
-# Each registry keeps one slot of the profile's data palette (grond.st data-1 to data-9; data-9 is Docker's blue).
-# The bar and the chips always draw in this order, so colour and position follow a registry from week to week and
-# the adjacent pairs drawn are exactly the ones the palette was validated for.
+# Each registry keeps one slot of the profile's data palette (grond.st data-1 to data-9; data-9 is Docker's blue), so
+# its colour follows it from week to week. The bar and the chips draw by downloads (see in_card_order); the slot
+# order breaks ties and is the order the palette was validated in.
 SLOTS = {"pypi": 1, "crates": 2, "npm": 3, "jsr": 4, "nuget": 5, "github": 6, "pubdev": 7, "conda": 8, "docker": 9}
 
 
@@ -67,7 +67,7 @@ def format_count(n: int) -> str:
 
 def box_alt(stats: list[RegistryStat]) -> str:
     """The box's alt text, from the same numbers as the image."""
-    entries = in_slot_order(stats)
+    entries = in_card_order(stats)
     first, note = tagline(entries)
     across = first.removesuffix(".").replace("Across", "across", 1)
     return f"Package downloads in the last 30 days: {format_value(_known_sum(s.last30 for s in entries))} {across}. {note}".strip()
@@ -83,8 +83,9 @@ def format_value(n: int | None) -> str:
     return "n/a" if n is None else format_count(n)
 
 
-def in_slot_order(stats: Iterable[RegistryStat]) -> list[RegistryStat]:
-    return sorted(stats, key=lambda s: SLOTS[s.key])
+def in_card_order(stats: Iterable[RegistryStat]) -> list[RegistryStat]:
+    """Most downloads in the last 30 days first; registries without a 30-day number last; ties by slot."""
+    return sorted(stats, key=lambda s: (s.last30 is None, -(s.last30 or 0), SLOTS[s.key]))
 
 
 def tagline(stats: list[RegistryStat]) -> tuple[str, str]:
@@ -101,7 +102,7 @@ def render_card(stats: list[RegistryStat], updated: date, theme: str, width: int
     wide = width >= 600
     pad = 24 if wide else 20
     body_size = 16 if wide else 15
-    entries = in_slot_order(stats)
+    entries = in_card_order(stats)
     last30 = _known_sum(s.last30 for s in entries)
     stamp = f"LAST 30 DAYS · UPDATED {updated.day} {MONTHS[updated.month - 1].upper()}"
 
@@ -149,7 +150,7 @@ def render_chip(stat: RegistryStat, theme: str) -> str:
 
 def describe(stats: list[RegistryStat], last30: int | None) -> str:
     parts = [
-        f"{s.label} {_words(s.last30)}{' (without mirrors)' if s.key == 'pypi' else ''}" for s in in_slot_order(stats)
+        f"{s.label} {_words(s.last30)}{' (without mirrors)' if s.key == 'pypi' else ''}" for s in in_card_order(stats)
     ]
     return f"Package downloads in the last 30 days: {_words(last30)}. " + "; ".join(parts) + "."
 
@@ -177,7 +178,7 @@ def segment_widths(values: list[int], usable: float) -> list[float]:
 
 
 def _bar(entries: list[RegistryStat], colors: dict[str, str], x0: float, y: float, width: float) -> str:
-    """Segments in slot order with unfilled gaps; only the bar's two outer ends are rounded."""
+    """Segments in card order with unfilled gaps; only the bar's two outer ends are rounded."""
     shown = [s for s in entries if s.last30]
     if not shown:
         return ""

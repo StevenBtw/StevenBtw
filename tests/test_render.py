@@ -12,6 +12,7 @@ from downloads.render import (
     LABEL,
     MIN_SEGMENT,
     SLOTS,
+    in_card_order,
     VARIANTS,
     RegistryStat,
     describe,
@@ -128,10 +129,20 @@ def test_wide_stamp_shares_the_number_line_narrow_stamp_sits_under_the_bar():
             assert float(foot.get("data-y")) > bar_y + BAR_HEIGHT
 
 
-def test_bar_draws_in_fixed_slot_order_not_by_size():
+def test_bar_draws_by_downloads_each_registry_in_its_own_colour():
     colors = palette("dark")
-    drawn = {s.key for s in STATS}
-    assert [fill for _, _, fill in bar(render_card(STATS, DAY, "dark"))] == [colors[k] for k in SLOT_ORDER if k in drawn]
+    by_size = ["pypi", "crates", "npm", "docker", "pubdev", "nuget", "github"]
+    assert [fill for _, _, fill in bar(render_card(STATS, DAY, "dark"))] == [colors[k] for k in by_size]
+
+
+def test_card_order_puts_unknown_last_and_breaks_ties_by_slot():
+    stats = [
+        RegistryStat("conda", "conda-forge", 10, None),
+        RegistryStat("docker", "Docker", 1, 5),
+        RegistryStat("jsr", "JSR", None, 5),
+        RegistryStat("pypi", "PyPI", 1, 9),
+    ]
+    assert [s.key for s in in_card_order(stats)] == ["pypi", "jsr", "docker", "conda"]
 
 
 def test_bar_keeps_2px_unfilled_gaps_and_a_thin_height():
@@ -175,7 +186,7 @@ def test_title_spells_out_every_number_for_screen_readers():
     title = ET.fromstring(render_card(STATS, DAY, "light")).find(f"{SVG}title").text
     assert title.startswith("Package downloads in the last 30 days: 86,140.")
     assert "PyPI 46,451 (without mirrors)" in title and "pub.dev 1,155" in title
-    assert title.index("crates.io") < title.index("npm") < title.index("Docker")  # slot order
+    assert title.index("crates.io") < title.index("npm") < title.index("Docker")  # by downloads
     assert describe([RegistryStat("nuget", "NuGet", 1, None)], None).startswith(
         "Package downloads in the last 30 days: unknown."
     )
