@@ -137,7 +137,7 @@ def test_bar_draws_by_downloads_each_registry_in_its_own_colour():
 
 def test_card_order_puts_unknown_last_and_breaks_ties_by_slot():
     stats = [
-        RegistryStat("conda", "conda-forge", 10, None),
+        RegistryStat("conda", "conda", 10, None),
         RegistryStat("docker", "Docker", 1, 5),
         RegistryStat("jsr", "JSR", None, 5),
         RegistryStat("pypi", "PyPI", 1, 9),

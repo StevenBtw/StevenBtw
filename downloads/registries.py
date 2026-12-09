@@ -24,7 +24,7 @@ LABELS = {
     "npm": "npm",
     "github": "GitHub",
     "pubdev": "pub.dev",
-    "conda": "conda-forge",
+    "conda": "conda",
     "jsr": "JSR",
 }
 

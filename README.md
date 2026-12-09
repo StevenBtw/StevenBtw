@@ -111,7 +111,7 @@
 <a href="https://pub.dev/packages/grafeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-pubdev-dark.svg"><img alt="pub.dev: 658 downloads in the last 30 days" src="assets/registry-pubdev-light.svg"></picture></a>
 <a href="https://www.nuget.org/packages/Grafeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-nuget-dark.svg"><img alt="NuGet: 355 downloads in the last 30 days" src="assets/registry-nuget-light.svg"></picture></a>
 <a href="https://jsr.io/@kosmeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-jsr-dark.svg"><img alt="JSR: 12 downloads in the last 30 days" src="assets/registry-jsr-light.svg"></picture></a>
-<a href="https://anaconda.org/conda-forge/solvor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-conda-dark.svg"><img alt="conda-forge: no 30-day number yet" src="assets/registry-conda-light.svg"></picture></a>
+<a href="https://anaconda.org/conda-forge/solvor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-conda-dark.svg"><img alt="conda: no 30-day number yet" src="assets/registry-conda-light.svg"></picture></a>
 </p>
 <!-- downloads:end -->
 

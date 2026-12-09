@@ -126,10 +126,10 @@ def test_unpublished_package_is_skipped_with_a_notice_not_a_warning(capsys):
 
     history = {}
     stats, successes = collect({"conda": ["solvor", "kosmeo"]}, history, TODAY, fetchers(conda=conda), sleep=lambda s: None)
-    assert [(s.key, s.label, s.total) for s in stats] == [("conda", "conda-forge", 300)]
+    assert [(s.key, s.label, s.total) for s in stats] == [("conda", "conda", 300)]
     assert successes == 1 and "kosmeo" not in history["conda"]
     out = capsys.readouterr().out
-    assert "::notice::conda-forge kosmeo: not published yet" in out and "::warning::" not in out
+    assert "::notice::conda kosmeo: not published yet" in out and "::warning::" not in out
 
 
 def test_registry_with_nothing_published_yet_stays_off_the_card():
