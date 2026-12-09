@@ -19,13 +19,13 @@ def test_every_row_renders_wide_and_narrow_in_both_themes():
                 assert f"{name}: {desc}" in svg, name  # the title, for screen readers
 
 
-def test_the_section_links_every_repo_once_under_its_project():
+def test_the_section_links_every_repo_once():
     text = section()
     for repos in ORG.values():
         for name, path, _, _ in repos:
             assert text.count(f'href="https://github.com/{path}"') == 1, name
             assert f"row-{name}-light.svg" in text
-    assert text.count("### ") == len(ORG)
+    assert "###" not in text
 
 
 def test_the_block_is_replaced_between_its_markers():

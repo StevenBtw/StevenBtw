@@ -12,11 +12,14 @@ from downloads.registries import (
     FetchError,
     fetch_crates,
     fetch_docker,
+    fetch_conda,
     fetch_github,
+    fetch_jsr,
     fetch_npm,
     fetch_pubdev,
     fetch_nuget,
     fetch_pypi,
+    NotPublished,
     get_json,
     last30_window,
 )
@@ -211,6 +214,29 @@ def scripted_opener(*outcomes):
     return opener
 
 
+def test_conda_reads_the_all_time_total():
+    get = fake_get({"https://api.anaconda.org/package/conda-forge/solvor": {"name": "solvor", "ndownloads": 3787}})
+    assert fetch_conda("solvor", TODAY, get) == Counts(3787, None)
+
+
+def test_jsr_sums_both_kinds_inside_the_window():
+    get = fake_get(
+        {
+            "https://api.jsr.io/scopes/kosmeo/packages/view/downloads": {
+                "total": [
+                    {"timeBucket": "2026-09-08T00:00:00Z", "kind": "jsr_meta", "count": 7},  # before the window
+                    {"timeBucket": "2026-09-09T00:00:00Z", "kind": "npm_tarball", "count": 3},
+                    {"timeBucket": "2026-09-09T00:00:00Z", "kind": "jsr_meta", "count": 2},
+                    {"timeBucket": "2026-10-08T00:00:00Z", "kind": "jsr_meta", "count": 10},
+                    {"timeBucket": "2026-10-09T00:00:00Z", "kind": "jsr_meta", "count": 50},  # today, partial
+                ],
+                "recentVersions": [],
+            }
+        }
+    )
+    assert fetch_jsr("@kosmeo/view", TODAY, get) == Counts(None, 15)
+
+
 def test_get_json_returns_parsed_body():
     assert get_json("https://example.test", opener=scripted_opener(b'{"a": 1}'), sleep=lambda s: None) == {"a": 1}
 
@@ -227,6 +253,13 @@ def test_get_json_waits_as_long_as_a_429_asks():
     opener = scripted_opener(http_error(429, {"X-Rate-Limit-Retry-After-Seconds": "12"}), b"{}")
     get_json("https://example.test", opener=opener, sleep=pauses.append)
     assert pauses == [12.0]
+
+
+def test_get_json_answers_a_404_as_not_published_without_a_retry():
+    pauses = []
+    with pytest.raises(NotPublished):
+        get_json("https://example.test", opener=scripted_opener(http_error(404, {})), sleep=pauses.append)
+    assert pauses == []
 
 
 def test_get_json_caps_a_429_wait_at_60_seconds():

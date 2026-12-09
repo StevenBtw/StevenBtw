@@ -140,8 +140,9 @@ def test_downloads_box_closes_the_page_with_a_linked_chip_per_registry():
     hrefs = re.findall(r'<a href="([^"]+)"><picture><source [^>]*srcset="assets/registry-', block)
     assert hrefs == [PAGES[key] for key in SLOTS]  # chips in slot order, each to its registry page
     assert "<a href" not in block.split("<p>", 1)[0]  # the box itself is no link
-    assert re.search(r'alt="Package downloads in the last 30 days: [\d.]+[KMB]? across seven registries\.', block)
-    assert len(re.findall(r'alt="[^"]+: [\d.]+[KMB]? downloads in the last 30 days"', block)) == len(SLOTS)
+    assert re.search(r'alt="Package downloads in the last 30 days: [\d.]+[KMB]? across nine registries\.', block)
+    chip = r'alt="[^"]+: (?:[\d.]+[KMB]? downloads in the last 30 days|no 30-day number yet)"'  # the latter: a new registry
+    assert len(re.findall(chip, block)) == len(SLOTS)
 
 
 def test_visuals_leaves_the_downloads_block_to_the_weekly_run(tmp_path):

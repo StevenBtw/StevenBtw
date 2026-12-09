@@ -37,7 +37,7 @@ STATS = [  # in fetch order, the way collect() returns them
     RegistryStat("github", "GitHub", 1_285, 507),
     RegistryStat("pubdev", "pub.dev", None, 1_155),
 ]
-SLOT_ORDER = ["pypi", "crates", "npm", "docker", "nuget", "github", "pubdev"]
+SLOT_ORDER = ["pypi", "crates", "npm", "jsr", "nuget", "github", "pubdev", "conda", "docker"]
 SEGMENT = r'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="\d+" fill="(#[0-9a-f]{6})"/>'
 
 
@@ -130,7 +130,8 @@ def test_wide_stamp_shares_the_number_line_narrow_stamp_sits_under_the_bar():
 
 def test_bar_draws_in_fixed_slot_order_not_by_size():
     colors = palette("dark")
-    assert [fill for _, _, fill in bar(render_card(STATS, DAY, "dark"))] == [colors[k] for k in SLOT_ORDER]
+    drawn = {s.key for s in STATS}
+    assert [fill for _, _, fill in bar(render_card(STATS, DAY, "dark"))] == [colors[k] for k in SLOT_ORDER if k in drawn]
 
 
 def test_bar_keeps_2px_unfilled_gaps_and_a_thin_height():
@@ -204,7 +205,7 @@ def test_total_and_chips_round_the_same_way():
 
 
 def test_registry_slots_are_the_profile_data_palette_in_order():
-    assert list(SLOTS) == SLOT_ORDER and list(SLOTS.values()) == list(range(1, 8))
+    assert list(SLOTS) == SLOT_ORDER and list(SLOTS.values()) == list(range(1, 10))
     for theme in ("light", "dark"):
         t, colors = tokens("grond-st")[theme], palette(theme)
         assert all(colors[key] == t[f"data-{slot}"] for key, slot in SLOTS.items())

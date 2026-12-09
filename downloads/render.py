@@ -27,10 +27,10 @@ BAR_HEIGHT = 8
 BAR_GAP = 2  # unfilled: GitHub's page shows through, since the box has no fill
 MIN_SEGMENT = 2.0
 
-# Each registry keeps one slot of the profile's data palette (grond.st data-1 to data-7). The bar and the chips
-# always draw in this order, so colour and position follow a registry from week to week and the adjacent pairs
-# drawn are exactly the ones the palette was validated for.
-SLOTS = {"pypi": 1, "crates": 2, "npm": 3, "docker": 4, "nuget": 5, "github": 6, "pubdev": 7}
+# Each registry keeps one slot of the profile's data palette (grond.st data-1 to data-9; data-9 is Docker's blue).
+# The bar and the chips always draw in this order, so colour and position follow a registry from week to week and
+# the adjacent pairs drawn are exactly the ones the palette was validated for.
+SLOTS = {"pypi": 1, "crates": 2, "npm": 3, "jsr": 4, "nuget": 5, "github": 6, "pubdev": 7, "conda": 8, "docker": 9}
 
 
 def palette(theme: str) -> dict[str, str]:

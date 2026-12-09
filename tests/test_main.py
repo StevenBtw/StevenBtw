@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 
 from downloads.__main__ import collect, load_packages, main
-from downloads.registries import Counts, FetchError, fetch_pypi
+from downloads.registries import Counts, FetchError, NotPublished, fetch_pypi
 
 TODAY = date(2026, 11, 15)
 
@@ -41,7 +41,8 @@ def test_load_packages_fills_missing_registries(tmp_path):
     path = tmp_path / "packages.toml"
     path.write_text('crates = ["gwp"]\n', encoding="utf-8")
     assert load_packages(path) == {
-        "pypi": [], "crates": ["gwp"], "docker": [], "nuget": [], "npm": [], "github": [], "pubdev": []
+        "pypi": [], "crates": ["gwp"], "docker": [], "nuget": [], "npm": [], "github": [], "pubdev": [], "conda": [],
+        "jsr": [],
     }
 
 
@@ -115,6 +116,28 @@ def test_unknown_package_counts_zero_and_others_still_count(capsys):
     assert (crates_stat.total, crates_stat.last30) == (500, 50)
     assert successes == 1
     assert "crates.io typo" in capsys.readouterr().out
+
+
+def test_unpublished_package_is_skipped_with_a_notice_not_a_warning(capsys):
+    def conda(name, today):
+        if name == "kosmeo":
+            raise NotPublished("HTTP 404")
+        return Counts(300, None)
+
+    history = {}
+    stats, successes = collect({"conda": ["solvor", "kosmeo"]}, history, TODAY, fetchers(conda=conda), sleep=lambda s: None)
+    assert [(s.key, s.label, s.total) for s in stats] == [("conda", "conda-forge", 300)]
+    assert successes == 1 and "kosmeo" not in history["conda"]
+    out = capsys.readouterr().out
+    assert "::notice::conda-forge kosmeo: not published yet" in out and "::warning::" not in out
+
+
+def test_registry_with_nothing_published_yet_stays_off_the_card():
+    def unpublished(name, today):
+        raise NotPublished("HTTP 404")
+
+    stats, _ = collect({"jsr": ["@kosmeo/kosmeo"], "crates": ["gwp"]}, {}, TODAY, fetchers(jsr=unpublished), sleep=lambda s: None)
+    assert [s.key for s in stats] == ["crates"]
 
 
 def test_unexpected_json_shape_is_a_failed_fetch_not_a_crash():

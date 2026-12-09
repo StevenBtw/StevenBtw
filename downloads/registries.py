@@ -15,7 +15,7 @@ from datetime import date, timedelta
 USER_AGENT = "StevenBtw-profile-downloads (+https://github.com/StevenBtw/StevenBtw)"
 
 # Fetch order. The card sorts registries by downloads; this order only breaks ties.
-ORDER = ("pypi", "crates", "docker", "nuget", "npm", "github", "pubdev")
+ORDER = ("pypi", "crates", "docker", "nuget", "npm", "github", "pubdev", "conda", "jsr")
 LABELS = {
     "pypi": "PyPI",
     "crates": "crates.io",
@@ -24,6 +24,8 @@ LABELS = {
     "npm": "npm",
     "github": "GitHub",
     "pubdev": "pub.dev",
+    "conda": "conda-forge",
+    "jsr": "JSR",
 }
 
 # Where each registry chip on the profile links: the publisher's page, or the package where there is none.
@@ -35,10 +37,12 @@ PAGES = {
     "nuget": "https://www.nuget.org/packages/Grafeo",
     "github": "https://github.com/GrafeoDB/grafeo/releases",
     "pubdev": "https://pub.dev/packages/grafeo",
+    "conda": "https://anaconda.org/conda-forge/solvor",
+    "jsr": "https://jsr.io/@kosmeo",
 }
 
 # Registries that only publish an all-time total; their 30-day number comes from history snapshots.
-SNAPSHOT_30D = frozenset({"docker", "nuget", "github"})
+SNAPSHOT_30D = frozenset({"docker", "nuget", "github", "conda"})
 
 # Release assets that are not installs: checksum lists and signatures.
 NOT_DOWNLOADS = (".txt", ".sha256", ".sha512", ".sig", ".asc", ".minisig")
@@ -51,6 +55,10 @@ GetJson = Callable[..., dict]
 
 class FetchError(Exception):
     """A registry request failed or the registry does not know the package."""
+
+
+class NotPublished(FetchError):
+    """The registry answered 404: the package is listed ahead of its first release there."""
 
 
 @dataclass(frozen=True)
@@ -77,6 +85,10 @@ def get_json(
         try:
             with opener(request, timeout=30) as response:
                 return json.load(response)
+        except urllib.error.HTTPError as caught:
+            if caught.code == 404:  # a definite answer, so no retry
+                raise NotPublished(f"{url}: not published") from caught
+            error = caught
         # urllib wraps only send errors in URLError; a dropped or truncated response arrives as a raw
         # OSError or HTTPException. URLError and TimeoutError are OSErrors too.
         except (OSError, http.client.HTTPException, ValueError) as caught:
@@ -175,6 +187,21 @@ def fetch_pubdev(name: str, today: date, get: GetJson = get_json) -> Counts:
     return Counts(None, int(data["downloadCount30Days"]))
 
 
+def fetch_conda(name: str, today: date, get: GetJson = get_json) -> Counts:
+    """conda-forge only publishes an all-time total."""
+    return Counts(int(get(f"https://api.anaconda.org/package/conda-forge/{name}")["ndownloads"]), None)
+
+
+def fetch_jsr(name: str, today: date, get: GetJson = get_json) -> Counts:
+    """JSR publishes daily counts for recent days only, so the all-time number stays unknown. Both kinds count:
+    `jsr_meta` (installs through JSR) and `npm_tarball` (installs through its npm compatibility layer)."""
+    scope, package = name.removeprefix("@").split("/")
+    daily = get(f"https://api.jsr.io/scopes/{scope}/packages/{package}/downloads")["total"]
+    start, end = last30_window(today)
+    last30 = sum(row["count"] for row in daily if start <= date.fromisoformat(row["timeBucket"][:10]) <= end)
+    return Counts(None, last30)
+
+
 FETCHERS: dict[str, Callable[[str, date], Counts]] = {
     "pypi": fetch_pypi,
     "crates": fetch_crates,
@@ -183,4 +210,6 @@ FETCHERS: dict[str, Callable[[str, date], Counts]] = {
     "npm": fetch_npm,
     "github": fetch_github,
     "pubdev": fetch_pubdev,
+    "conda": fetch_conda,
+    "jsr": fetch_jsr,
 }

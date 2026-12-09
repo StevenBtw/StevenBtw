@@ -13,7 +13,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from downloads.history import History, last30_from_snapshots, latest, load, prune, record, save, snapshots
-from downloads.registries import FETCHERS, LABELS, ORDER, SNAPSHOT_30D, Counts
+from downloads.registries import FETCHERS, LABELS, ORDER, SNAPSHOT_30D, Counts, NotPublished
 from downloads.render import VARIANTS, RegistryStat, render_card, render_chip
 from visuals.readme import update_downloads
 
@@ -47,19 +47,24 @@ def collect(
 ) -> tuple[list[RegistryStat], int]:
     """Fetch every package, record fresh snapshots, and return per-registry stats and the number of successes.
 
-    Registries without packages are left out. A number stays None (shown as n/a) when no package has one.
+    Registries without packages, or whose packages are none of them published yet, are left out. A number stays
+    None (shown as n/a) when no package has one.
     """
     stats, successes = [], 0
     for registry in ORDER:
         names = packages.get(registry, [])
         if not names:
             continue
-        totals, last30s = [], []
+        totals, last30s, unpublished = [], [], 0
         for i, name in enumerate(names):
             if i and registry in PACING:
                 sleep(PACING[registry])
             try:
                 counts = fetchers[registry](name, today)
+            except NotPublished:
+                print(f"::notice::{LABELS[registry]} {name}: not published yet; left out", flush=True)
+                unpublished += 1
+                continue
             except Exception as error:  # any surprise from one package must not sink the whole run
                 previous = latest(history, registry, name)
                 fallback = f"using snapshot from {previous['date']}" if previous else "no data yet"
@@ -75,6 +80,8 @@ def collect(
             record(history, registry, name, today, counts.total, last30)
             totals.append(counts.total)
             last30s.append(last30)
+        if unpublished == len(names):
+            continue
         stats.append(RegistryStat(registry, LABELS[registry], _known_sum(totals), _known_sum(last30s)))
     return stats, successes
 

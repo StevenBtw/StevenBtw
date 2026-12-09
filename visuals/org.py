@@ -1,4 +1,4 @@
-"""The GrafeoDB organisation README's Ecosystem: a heading per project, then one slim banner per repo.
+"""The GrafeoDB organisation README's Ecosystem: one slim banner per repo, project by project.
 
     uv run python -m visuals.org H:/GrafeoDB/.github
 
@@ -47,11 +47,11 @@ ORG = {
             "grafeo-cuda",
             "GrafeoDB/grafeo-cuda",
             "Graph algorithms on the GPU: triangle counting, BFS, PageRank and k-truss.",
-            None,
+            "uv add grafeo-cuda",
         ),
         (
-            "graph-ui",
-            "GrafeoDB/graph-ui",
+            "grafeo-ui",
+            "GrafeoDB/grafeo-ui",
             "React parts for the Grafeo apps: workbench, query editor, graph view in 2D and 3D.",
             "npm install @grafeo-db/ui",
         ),
@@ -90,6 +90,15 @@ ORG = {
             "uv add grafeo-llamaindex",
         ),
     ],
+    "kosmeo": [
+        ("kosmeo", "GrafeoDB/kosmeo", None, "uv add kosmeo"),
+        (
+            "kosmeo-view",
+            "GrafeoDB/kosmeo/tree/main/view",
+            "React views for kosmeo's layouts: the 2D and 3D graph views, legend and controls.",
+            "npm install kosmeo-view",
+        ),
+    ],
     "anywidgets": [
         ("anywidget-graph", "GrafeoDB/anywidget-graph", None, "uv add anywidget-graph"),
         (
@@ -98,9 +107,6 @@ ORG = {
             None,
             "uv add anywidget-vector",
         ),
-    ],
-    "kosmeo": [
-        ("kosmeo", "GrafeoDB/kosmeo", None, "uv add kosmeo"),
     ],
 }
 
@@ -194,22 +200,9 @@ def picture(name: str, path: str, desc: str) -> str:
 
 
 def section() -> str:
-    out = []
-    for key, repos in ORG.items():
-        group = BY_KEY[key]
-        out.append(
-            f"### [{group.name}]({group.url})" if group.url else f"### {group.name}"
-        )
-        # One paragraph per project, so GitHub's paragraph margin falls between projects, not between rows.
-        out.append(
-            "<p>\n"
-            + "\n".join(
-                picture(name, path, desc or TAGLINES[name])
-                for name, path, desc, _ in repos
-            )
-            + "\n</p>"
-        )
-    return "\n\n".join(out)
+    # One paragraph: the rows stack evenly, with no headings between projects (the websites have their own list).
+    pictures = "\n".join(picture(name, path, desc) for _, name, path, desc, _ in rows())
+    return f"<p>\n{pictures}\n</p>"
 
 
 def main(org: Path) -> None:
@@ -229,6 +222,7 @@ def main(org: Path) -> None:
     readme.write_text(
         _replace(readme.read_text(encoding="utf-8"), START, END, section()),
         encoding="utf-8",
+        newline="\n",
     )
     print("updated", readme)
 

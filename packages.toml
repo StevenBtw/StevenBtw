@@ -37,3 +37,6 @@ npm = [
 # Release archives; checksum files are not counted. gitbonsai's include the profile workflow's own daily download.
 github = ["GrafeoDB/grafeo", "StevenBtw/gitbonsai"]
 pubdev = ["grafeo"]  # pub.dev only reports the last 30 days
+# A package listed ahead of its first release (the registry answers 404) is skipped without a warning.
+conda = ["solvor", "kosmeo"]  # conda-forge
+jsr = ["@kosmeo/kosmeo", "@kosmeo/view"]
