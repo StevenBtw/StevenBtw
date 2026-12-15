@@ -121,7 +121,7 @@
   <a href="https://github.com/StevenBtw/gitbonsai">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/bonsai-dark.svg">
-      <img alt="My bonsai, grown from my GitHub activity by gitbonsai" src="assets/bonsai-light.svg" width="600">
+      <img alt="My bonsai, grown from my GitHub activity by gitbonsai" src="assets/bonsai-light.svg" width="100%">
     </picture>
   </a>
 </p>

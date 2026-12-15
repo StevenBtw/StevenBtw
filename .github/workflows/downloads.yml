@@ -81,7 +81,7 @@ jobs:
           GH_TOKEN: ${{ secrets.BONSAI_TOKEN || github.token }}
         run: |
           /tmp/gb/gitbonsai collect StevenBtw --output /tmp/gb/snapshot.json
-          /tmp/gb/gitbonsai render /tmp/gb/snapshot.json --output-dir /tmp/gb/out
+          /tmp/gb/gitbonsai render /tmp/gb/snapshot.json --output-dir /tmp/gb/out --legend left
           cp /tmp/gb/out/bonsai-light.svg /tmp/gb/out/bonsai-dark.svg assets/
 
       # Author and committer are both github-actions[bot]. The action's default author is whoever triggered the
