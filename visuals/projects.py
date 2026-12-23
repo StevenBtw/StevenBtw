@@ -70,14 +70,14 @@ GROUPS = (
         "https://grafeo.ai", "instrument-500", "instrument", "jetbrains-mono", beam=True,
     ),
     Group(
-        "kosmeo", "kosmeo", "Graph layout", "Kosmeo",
+        "kosmeo", "kosmeo", "Graph layout", "kosmeo",
         "Graph layout for node-link views, in Rust, WebAssembly and Python, plus React views.",
         repos("GrafeoDB", "kosmeo") + (Repo("kosmeo-view", "GrafeoDB/kosmeo/tree/main/view"),),
         "https://kosmeo.dev",
         "instrument-500", "instrument", "jetbrains-mono",
     ),
     Group(  # a placeholder: no website, and the repo is still private, so no link and no chips
-        "noeo", "noeo", "Second brain · in development", "Noeo",
+        "noeo", "noeo", "Second brain · in development", "noeo",
         "One local graph of documents, mail, calendar, browsing and agent sessions.",
         (), None, "instrument-500", "instrument", "jetbrains-mono",
     ),
@@ -95,7 +95,7 @@ GROUPS = (
 )
 
 # Name -> units per em of its wordmark file. By name, so a repo header with another name (GrafeoDB) stays text.
-WORDMARKS = {"grafeo": 100, "kosmeo": 100, "noeo": 100, "solvor": 800 / 1.1}
+WORDMARKS = {"grafeo": 100, "grafeo ai": 100, "kosmeo": 100, "noeo": 100, "solvor": 800 / 1.1}
 
 VARIANTS = {"": 800, "-narrow": 400}
 # Every banner is as tall as this many tagline lines (Deriva's height): one on desktop, two on phones.
@@ -185,7 +185,7 @@ def render_chip(group: Group, repo: Repo, theme: str) -> str:
 def _name(group: Group, ts: Typesetter, t: dict[str, str], theme: str, x: float, y: float, size: float, ink: str) -> str:
     key = group.name.lower()
     if key in WORDMARKS:
-        file = "solvor" if key == "solvor" else f"{key}-wordmark"
+        file = "solvor" if key == "solvor" else f"{key.replace(' ', '-')}-wordmark"
         return wordmark(f"{file}-{theme}.svg", x, y, size / WORDMARKS[key])
     if group.heading is None:
         return _live(group.name, x, y, size, ink, t["font-heading"], weight=600)

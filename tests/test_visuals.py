@@ -243,7 +243,7 @@ def test_noeo_is_a_placeholder_without_links():
 
 
 @pytest.mark.parametrize("theme", THEMES)
-@pytest.mark.parametrize("key", ["grafeo", "kosmeo", "noeo", "solvor"])
+@pytest.mark.parametrize("key", ["grafeo", "grafeo-ai", "kosmeo", "noeo", "solvor"])
 def test_names_with_a_wordmark_are_drawn_with_it(key, theme):
     from visuals import mark
 

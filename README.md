@@ -59,7 +59,7 @@
   <source media="(max-width: 556px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 844px) and (prefers-color-scheme: dark)" srcset="assets/project-kosmeo-narrow-dark.svg">
   <source media="(max-width: 556px), (min-width: 768px) and (max-width: 844px)" srcset="assets/project-kosmeo-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/project-kosmeo-dark.svg">
-  <img alt="Kosmeo: Graph layout for node-link views, in Rust, WebAssembly and Python, plus React views." src="assets/project-kosmeo-light.svg" width="100%">
+  <img alt="kosmeo: Graph layout for node-link views, in Rust, WebAssembly and Python, plus React views." src="assets/project-kosmeo-light.svg" width="100%">
 </picture>
 </a>
 <p>
@@ -71,7 +71,7 @@
   <source media="(max-width: 556px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 844px) and (prefers-color-scheme: dark)" srcset="assets/project-noeo-narrow-dark.svg">
   <source media="(max-width: 556px), (min-width: 768px) and (max-width: 844px)" srcset="assets/project-noeo-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/project-noeo-dark.svg">
-  <img alt="Noeo: One local graph of documents, mail, calendar, browsing and agent sessions." src="assets/project-noeo-light.svg" width="100%">
+  <img alt="noeo: One local graph of documents, mail, calendar, browsing and agent sessions." src="assets/project-noeo-light.svg" width="100%">
 </picture>
 
 <picture>
