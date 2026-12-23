@@ -30,7 +30,9 @@ def banner(group: Group) -> str:
         f'  <img alt="{escape(f"{group.name}: {group.tagline}")}" src="{name}-light.svg" width="100%">\n'
         "</picture>"
     )
-    return f'<a href="{group.url}">\n{picture}\n</a>' if group.url else picture
+    linked = f'<a href="{group.url}">\n{picture}\n</a>' if group.url else picture
+    # No chips under it: the paragraph gives the room to the next banner that a chip row gives the others
+    return linked if group.repos else f"<p>\n{linked}\n</p>"
 
 
 def chips(group: Group) -> str:

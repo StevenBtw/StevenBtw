@@ -77,7 +77,7 @@ GROUPS = (
         "instrument-500", "instrument", "jetbrains-mono",
     ),
     Group(  # a placeholder: no website, and the repo is still private, so no link and no chips
-        "noeo", "noeo", "Second brain · in development", "noeo",
+        "noeo", "noeo", "Local second brain · in development", "noeo",
         "One local graph of documents, mail, calendar, browsing and agent sessions.",
         (), None, "instrument-500", "instrument", "jetbrains-mono",
     ),
@@ -94,8 +94,8 @@ GROUPS = (
     ),
 )
 
-# Name -> units per em of its wordmark file. By name, so a repo header with another name (GrafeoDB) stays text.
-WORDMARKS = {"grafeo": 100, "grafeo ai": 100, "kosmeo": 100, "noeo": 100, "solvor": 800 / 1.1}
+# Name -> units per em of its wordmark file; solvOR is set a little larger, as its strokes are thinner. By name, so a repo header with another name (GrafeoDB) stays text.
+WORDMARKS = {"grafeo": 100, "grafeo ai": 100, "kosmeo": 100, "noeo": 100, "solvor": 826}
 
 VARIANTS = {"": 800, "-narrow": 400}
 # Every banner is as tall as this many tagline lines (Deriva's height): one on desktop, two on phones.

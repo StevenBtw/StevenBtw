@@ -56,7 +56,7 @@ HEADERS = [
         "Interactive ArchiMate model viewer for Python notebooks.",
     ),
     ("solvor", "solvor", "Optimization", "solvOR", "Pure Python optimization solvers, each in one readable file."),
-    ("kosmeo", "kosmeo", "Graph layout", "kosmeo", "Graph layout for node-link views, in Rust, WebAssembly and Python."),
+    ("kosmeo", "kosmeo", "Graph layout", "kosmeo", "Graph layout and views, in Rust, WebAssembly, Python and React."),
 ]
 
 # Where each repo lives on GitHub (owner/name), for the README snippet's URLs.
