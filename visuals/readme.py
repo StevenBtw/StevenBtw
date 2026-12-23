@@ -34,6 +34,8 @@ def banner(group: Group) -> str:
 
 
 def chips(group: Group) -> str:
+    if not group.repos:
+        return ""
     # One per line: the line breaks are the wrap points when the row is wider than the column.
     lines = [
         f'<a href="{repo.url}"><picture><source media="{DARK}" srcset="assets/repo-{repo.key}-dark.svg">'
@@ -44,7 +46,7 @@ def chips(group: Group) -> str:
 
 
 def section() -> str:
-    return "\n\n".join(f"{banner(g)}\n{chips(g)}" for g in GROUPS)
+    return "\n\n".join(f"{banner(g)}\n{chips(g)}".rstrip() for g in GROUPS)
 
 
 DOWNLOADS_START = "<!-- downloads:start (written daily by: uv run python -m downloads) -->"

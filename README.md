@@ -68,6 +68,13 @@
 </p>
 
 <picture>
+  <source media="(max-width: 556px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 844px) and (prefers-color-scheme: dark)" srcset="assets/project-noeo-narrow-dark.svg">
+  <source media="(max-width: 556px), (min-width: 768px) and (max-width: 844px)" srcset="assets/project-noeo-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-noeo-dark.svg">
+  <img alt="Noeo: One local graph of documents, mail, calendar, browsing and agent sessions." src="assets/project-noeo-light.svg" width="100%">
+</picture>
+
+<picture>
   <source media="(max-width: 556px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 844px) and (prefers-color-scheme: dark)" srcset="assets/project-anywidgets-narrow-dark.svg">
   <source media="(max-width: 556px), (min-width: 768px) and (max-width: 844px)" srcset="assets/project-anywidgets-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/project-anywidgets-dark.svg">

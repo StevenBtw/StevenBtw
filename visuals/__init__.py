@@ -68,3 +68,10 @@ def mark(file: str, x: float, y: float, width: float, height: float) -> str:
         f'<svg x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" viewBox="{view_box}"{paint} '
         f'aria-hidden="true">{inner}</svg>'
     )
+
+
+def wordmark(file: str, x: float, y: float, scale: float) -> str:
+    """An outlined wordmark from visuals/marks/ with its text origin at (x, y): every wordmark file has its baseline at 0."""
+    source = (HERE / "marks" / file).read_text(encoding="utf-8")
+    left, top, width, height = map(float, re.search(r'viewBox="([^"]+)"', source).group(1).split())
+    return mark(file, x + left * scale, y + top * scale, width * scale, height * scale)

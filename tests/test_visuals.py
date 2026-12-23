@@ -234,6 +234,25 @@ def test_kosmeo_has_its_own_banner_after_grafeo_ai():
     assert "assets/project-kosmeo-dark.svg" in readme and "assets/repo-kosmeo-light.svg" in readme
 
 
+def test_noeo_is_a_placeholder_without_links():
+    keys = [g.key for g in GROUPS]
+    assert keys.index("noeo") == keys.index("kosmeo") + 1
+    noeo = next(g for g in GROUPS if g.key == "noeo")
+    assert noeo.url is None and noeo.repos == ()  # no website, and the repo is private
+    assert "<p>\n\n</p>" not in section()
+
+
+@pytest.mark.parametrize("theme", THEMES)
+@pytest.mark.parametrize("key", ["grafeo", "kosmeo", "noeo", "solvor"])
+def test_names_with_a_wordmark_are_drawn_with_it(key, theme):
+    from visuals import mark
+
+    svg = render_banner(next(g for g in GROUPS if g.key == key), theme)
+    file = "solvor" if key == "solvor" else f"{key}-wordmark"
+    paths = mark(f"{file}-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1]
+    assert paths in svg and runs(svg, "name") == []
+
+
 @pytest.mark.parametrize("variant, height", [("", 132), ("-narrow", 144)])
 def test_every_banner_has_derivas_height(variant, height):
     # one tagline line on desktop, two on phones: Steven's standard, set by Deriva's banner

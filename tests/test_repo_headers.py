@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from visuals import THEMES, marks, tokens
+from visuals import THEMES, mark, marks, tokens
 from visuals.projects import GROUPS
 from visuals.repo_headers import BY_KEY, HEADERS, render_repo_header
 from dataclasses import replace
@@ -76,5 +76,5 @@ def test_kosmeo_header_draws_the_k_in_kosmeos_colours():
     for theme in THEMES:
         svg = render_repo_header("kosmeo", group, theme)
         assert "M36 24 L36 76 M36 50 L66 24 M36 50 L66 76" in svg, theme  # the K, not Grafeo's G
-        assert tokens("kosmeo")[theme]["link"] in svg, theme  # the small mark's teal K
+        assert mark(f"kosmeo-mark-64-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1] in svg, theme  # in the logo's own teal
     assert "https://raw.githubusercontent.com/GrafeoDB/kosmeo/main/.github/readme/header-dark.svg" in snippet("kosmeo")

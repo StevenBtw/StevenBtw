@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from xml.sax.saxutils import escape, quoteattr
 
-from visuals import document, frame, mark, marks, px, tokens
+from visuals import document, frame, mark, marks, px, tokens, wordmark
 from visuals.type import Typesetter, measure, wrap
 
 
@@ -76,6 +76,11 @@ GROUPS = (
         "https://kosmeo.dev",
         "instrument-500", "instrument", "jetbrains-mono",
     ),
+    Group(  # a placeholder: no website, and the repo is still private, so no link and no chips
+        "noeo", "noeo", "Second brain · in development", "Noeo",
+        "One local graph of documents, mail, calendar, browsing and agent sessions.",
+        (), None, "instrument-500", "instrument", "jetbrains-mono",
+    ),
     Group(
         "anywidgets", "anywidgets", "Notebook widgets", "anywidgets",
         "Graph, 3D vector and ArchiMate viewers for Python notebooks.",
@@ -88,6 +93,9 @@ GROUPS = (
         repos("StevenBtw", "solvOR", "benchmORk"), "https://solvor.ai", None, "redhat-text", "redhat-mono",
     ),
 )
+
+# Name -> units per em of its wordmark file. By name, so a repo header with another name (GrafeoDB) stays text.
+WORDMARKS = {"grafeo": 100, "kosmeo": 100, "noeo": 100, "solvor": 800 / 1.1}
 
 VARIANTS = {"": 800, "-narrow": 400}
 # Every banner is as tall as this many tagline lines (Deriva's height): one on desktop, two on phones.
@@ -175,9 +183,10 @@ def render_chip(group: Group, repo: Repo, theme: str) -> str:
 
 
 def _name(group: Group, ts: Typesetter, t: dict[str, str], theme: str, x: float, y: float, size: float, ink: str) -> str:
-    if group.key == "solvor":  # the wordmark, already outlined: viewBox -40 -740 3338 800, baseline at 0
-        height = size * 1.1
-        return mark(f"solvor-{theme}.svg", x - height * 40 / 800, y - height * 740 / 800, height * 3338 / 800, height)
+    key = group.name.lower()
+    if key in WORDMARKS:
+        file = "solvor" if key == "solvor" else f"{key}-wordmark"
+        return wordmark(f"{file}-{theme}.svg", x, y, size / WORDMARKS[key])
     if group.heading is None:
         return _live(group.name, x, y, size, ink, t["font-heading"], weight=600)
     return ts.text(group.heading, group.name, x, y, size, ink, role="name")
@@ -218,8 +227,8 @@ def _mark(group: Group, theme: str, t: dict[str, str], x: float, y: float, size:
         return mark(f"grafeo-mark-64-{theme}.svg", x, y, size, size)
     if group.project == "deriva":
         return mark(f"deriva-{theme}.svg", x, y, size, size)
-    if group.project == "kosmeo":  # the K on Grafeo's lace, in kosmeo's teal
-        return mark(f"kosmeo-mark-64-{theme}.svg", x, y, size, size)
+    if group.project in ("kosmeo", "noeo"):  # the K in teal, and the n over its pupil, on Grafeo's lace
+        return mark(f"{group.project}-mark-64-{theme}.svg", x, y, size, size)
     if group.key == "solvor":  # level sets, a search stepping in, the optimum in gold
         return marks.solvor(t, x, y, size)
     return marks.trio(t, x, y, size)  # the anywidgets: graph, vector and ArchiMate in one slot
