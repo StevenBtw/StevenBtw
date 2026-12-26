@@ -128,7 +128,7 @@ def render_row(
     theme: str,
     width: int = 800,
 ) -> str:
-    """The small mark with solid nodes (each widget has its own), repo name in the project's mono, the description in its body face; the install command on the
+    """The small mark with hollow nodes (each widget has its own), repo name in the project's mono, the description in its body face; the install command on the
     right (wide) or as a last line (narrow)."""
     t = tokens(group.project)[theme]
     ts = Typesetter()
@@ -181,7 +181,7 @@ def render_row(
         0,
         draw(t, pad, mark_y, mark_size)
         if draw
-        else mark(f"{family(group, repo)}-mark-64-solid-{theme}.svg", pad, mark_y, mark_size, mark_size),
+        else mark(f"{family(group, repo)}-mark-64-{theme}.svg", pad, mark_y, mark_size, mark_size),
     )
     parts.insert(0, frame(width, height, t["border-strong"], px(t["radius-box"])))
     return document(width, height + GAP, f"{repo}: {desc}", "".join(parts), ts.defs())

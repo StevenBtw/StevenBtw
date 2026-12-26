@@ -41,5 +41,5 @@ def test_rows_wear_their_projects_small_mark():
             continue
         owner = "grafeo-ecosystem" if name in NEUTRAL else group.key
         for theme in THEMES:
-            small = mark(f"{owner}-mark-64-solid-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1]
+            small = mark(f"{owner}-mark-64-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1]
             assert small in render_row(group, name, desc, install, theme), name
