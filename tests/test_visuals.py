@@ -76,9 +76,8 @@ def test_banner_wears_its_projects_identity(group, theme, width):
     svg = render_banner(group, theme, width)
     root = ET.fromstring(svg)
     t = tokens(group.project)[theme]
-    outline = root.find(f"{SVG}rect")
-    assert outline.get("fill") == "none" and outline.get("stroke") == t["border-strong"]
-    assert outline.get("rx") == t["radius-box"].removesuffix("px")
+    assert root.find(f"{SVG}rect") is None  # no frame
+    assert t["muted-foreground"] in svg
     assert root.find(f"{SVG}title").text == f"{group.name}: {group.tagline}"
     assert_self_contained(svg)
     # Only the anywidgets use live text: they take the host's system font by design.
@@ -179,19 +178,8 @@ def test_eyebrow_fits_inside_the_banner(group, width):
     eyebrow = next(g for g in root.iter(f"{SVG}g") if g.get("class") == "eyebrow")
     face, size, tracking = eyebrow_style(group)
     right = float(eyebrow.get("data-x")) + measure(face, eyebrow.get("data-text"), size, tracking)
-    assert right <= width - 20
+    assert right <= width
     assert eyebrow.get("data-text").upper().startswith(group.eyebrow.upper())
-
-
-@pytest.mark.parametrize("theme", THEMES)
-def test_only_grafeo_ai_carries_the_beam_in_its_effect_colours(theme):
-    for group in GROUPS:
-        svg = render_banner(group, theme)
-        assert ('stroke="url(#beam)"' in svg) == (group.key == "grafeo-ai")
-    t = tokens("grafeo-ai")[theme]
-    svg = render_banner(next(g for g in GROUPS if g.key == "grafeo-ai"), theme)
-    assert all(t[f"effect-{i}"] in svg for i in (1, 2, 3))
-
 
 
 @pytest.mark.parametrize("width", BANNER_VARIANTS.values())
@@ -253,7 +241,7 @@ def test_names_with_a_wordmark_are_drawn_with_it(key, theme):
     assert paths in svg and runs(svg, "name") == []
 
 
-@pytest.mark.parametrize("variant, height", [("", 132), ("-narrow", 144)])
+@pytest.mark.parametrize("variant, height", [("", 104), ("-narrow", 124)])
 def test_every_banner_has_derivas_height(variant, height):
     # one tagline line on desktop, two on phones: Steven's standard, set by Deriva's banner
     width = BANNER_VARIANTS[variant]

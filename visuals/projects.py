@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from xml.sax.saxutils import escape, quoteattr
 
-from visuals import document, frame, mark, marks, px, tokens, wordmark
+from visuals import document, mark, marks, px, tokens, wordmark
 from visuals.type import Typesetter, measure, wrap
 
 
@@ -47,7 +47,6 @@ class Group:
     body: str | None  # outlined face for the tagline; None = live system font
     mono: str
     label: str | None = None  # face for the eyebrow in sentence case; None = the mono face in uppercase
-    beam: bool = False  # a static gradient rule on the top edge, in the identity's effect colours
 
 
 GROUPS = (
@@ -67,7 +66,7 @@ GROUPS = (
         "Memory for AI agents, an MCP server and LangChain and LlamaIndex integrations.",
         repos("GrafeoDB", "grafeo-memory", "grafeo-mcp")
         + (Repo("langchain", "GrafeoDB/grafeo-langchain"), Repo("llamaindex", "GrafeoDB/grafeo-llamaindex")),
-        "https://grafeo.ai", "instrument-500", "instrument", "jetbrains-mono", beam=True,
+        "https://grafeo.ai", "instrument-500", "instrument", "jetbrains-mono",
     ),
     Group(
         "kosmeo", "kosmeo", "Graph layout", "kosmeo",
@@ -94,10 +93,17 @@ GROUPS = (
     ),
 )
 
-# Name -> units per em of its wordmark file; solvOR is set a little larger, as its strokes are thinner. By name, so a repo header with another name (GrafeoDB) stays text.
-WORDMARKS = {"grafeo": 100, "grafeo ai": 100, "kosmeo": 100, "noeo": 100, "solvor": 826}
+# Name -> units per em of its wordmark file; solvOR is set a little larger, as its strokes are thinner. By name, so a repo header with another name (grafeo-memory) stays text.
+WORDMARKS = {
+    "grafeo": 100, "grafeo ecosystem": 100, "grafeo web": 100, "grafeo server": 100, "grafeo ai": 100,
+    "kosmeo": 100, "noeo": 100, "solvor": 826,
+}
+
+# Repos in the ecosystem's black and white instead of Grafeo's blue: the organisation, and what any database can use.
+NEUTRAL = {"grafeodb", "graph-bench", "boltr", "gwp"}
 
 VARIANTS = {"": 800, "-narrow": 400}
+PAD = 10  # room above and below; no frame, so the mark and the text start at the README column's edges
 # Every banner is as tall as this many tagline lines (Deriva's height): one on desktop, two on phones.
 ROWS = {800: 1, 400: 2}
 
@@ -107,40 +113,32 @@ def render_banner(group: Group, theme: str, width: int = 800) -> str:
     ink, muted = t["foreground"], t["muted-foreground"]
     ts = Typesetter()
     wide = width >= 600
-    pad = 24 if wide else 20
     mark_size = 64 if wide else 48
     name_size, body_size = (32, 16) if wide else (28, 15)
-    has_mark = True  # every project has a mark; solvOR's sits before its wordmark
-    text_x = pad + mark_size + 24
+    text_x = mark_size + 24
     face, size, tracking = eyebrow_style(group)
     # Just the project's kind: the chips under the banner already show its repos
     eyebrow = _case(group, group.eyebrow)
 
-    eyebrow_y = pad + 12
+    eyebrow_y = PAD + 12
     name_y = eyebrow_y + 12 + name_size
     parts = [ts.text(face, eyebrow, text_x, eyebrow_y, size, muted, tracking=tracking, role="eyebrow")]
     parts.append(_name(group, ts, t, theme, text_x, name_y, name_size, ink))
 
     if wide:
         lines_x, line_y = text_x, name_y + 28
-        avail = width - text_x - pad
+        avail = width - text_x
     else:  # the tagline runs under the mark at full width
-        lines_x, line_y = pad, max(name_y, pad + mark_size) + 30
-        avail = width - 2 * pad
+        lines_x, line_y = 0, max(name_y, PAD + mark_size) + 30
+        avail = width
     lines = _wrap(group, body_size, avail)
     for i, line in enumerate(lines):
         parts.append(_body(group, ts, line, lines_x, line_y + i * body_size * 1.5, body_size, muted))
-    height = round(line_y + (max(len(lines), ROWS.get(width, 1)) - 1) * body_size * 1.5 + pad)
-    if has_mark:
-        mark_y = (height - mark_size) / 2 if wide else pad
-        parts.insert(0, _mark(group, theme, t, pad, mark_y, mark_size))
-    parts.insert(0, frame(width, height, t["border-strong"], px(t["radius-box"])))
-    defs = ts.defs()
-    if group.beam:
-        defs += _beam_gradient(t, width)
-        parts.insert(1, f'<path d="M{px(t["radius-box"]):g} 0.75H{width - px(t["radius-box"]):g}" stroke="url(#beam)" stroke-width="1.5"/>')
+    height = round(line_y + (max(len(lines), ROWS.get(width, 1)) - 1) * body_size * 1.5 + PAD)
+    mark_y = (height - mark_size) / 2 if wide else PAD
+    parts.insert(0, _mark(group, theme, t, 0, mark_y, mark_size))
     title = f"{group.name}: {group.tagline}"
-    return document(width, height, title, "".join(parts), defs)
+    return document(width, height, title, "".join(parts), ts.defs())
 
 
 def eyebrow_style(group: Group) -> tuple[str, float, float]:
@@ -150,17 +148,6 @@ def eyebrow_style(group: Group) -> tuple[str, float, float]:
 
 def _case(group: Group, text: str) -> str:
     return text if group.label else text.upper()
-
-
-def _beam_gradient(t: dict[str, str], width: float) -> str:
-    """Navy to aubergine to orange (effect-1 to effect-3), fading out at both ends: a Border Beam, held still.
-    In user space: a gradient sized to a straight line's own box (zero height) would not paint."""
-    stops = [(0, 1, 0), (0.18, 1, 1), (0.5, 2, 1), (0.82, 3, 1), (1, 3, 0)]
-    return (
-        f'<linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" x2="{width:g}" y1="0" y2="0">'
-        + "".join(f'<stop offset="{o:g}" stop-color="{t[f"effect-{e}"]}" stop-opacity="{a:g}"/>' for o, e, a in stops)
-        + "</linearGradient>"
-    )
 
 
 CHIP_HEIGHT = 28
@@ -220,15 +207,16 @@ def _live(text: str, x: float, y: float, size: float, fill: str, family: str, we
     )
 
 
-def _mark(group: Group, theme: str, t: dict[str, str], x: float, y: float, size: float) -> str:
-    if group.key == "grafeo-ai":  # its own mark: the G in a navy, aubergine and orange gradient
-        return mark(f"grafeo-ai-mark-64-{theme}.svg", x, y, size, size)
-    if group.project == "grafeo":
-        return mark(f"grafeo-mark-64-{theme}.svg", x, y, size, size)
-    if group.project == "deriva":
+def family(group: Group, repo: str = "") -> str:
+    """Whose mark and app icon a repo wears: its project's, or the ecosystem's for the neutral repos."""
+    return "grafeo-ecosystem" if repo in NEUTRAL else group.key
+
+
+def _mark(group: Group, theme: str, t: dict[str, str], x: float, y: float, size: float, repo: str = "") -> str:
+    if group.key == "deriva":
         return mark(f"deriva-{theme}.svg", x, y, size, size)
-    if group.project in ("kosmeo", "noeo"):  # the K in teal, and the n over its pupil, on Grafeo's lace
-        return mark(f"{group.project}-mark-64-{theme}.svg", x, y, size, size)
     if group.key == "solvor":  # level sets, a search stepping in, the optimum in gold
         return marks.solvor(t, x, y, size)
-    return marks.trio(t, x, y, size)  # the anywidgets: graph, vector and ArchiMate in one slot
+    if group.key == "anywidgets":  # graph, vector and ArchiMate in one slot
+        return marks.trio(t, x, y, size)
+    return mark(f"{family(group, repo)}-mark-64-{theme}.svg", x, y, size, size)  # the letter on Grafeo's lace

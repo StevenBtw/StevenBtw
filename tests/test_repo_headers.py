@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from visuals import THEMES, mark, marks, tokens
-from visuals.projects import GROUPS
+from visuals.projects import GROUPS, NEUTRAL
 from visuals.repo_headers import BY_KEY, HEADERS, render_repo_header
 from dataclasses import replace
 
@@ -45,6 +45,13 @@ def test_each_widget_header_has_its_own_mark():
     assert len(set(marks_only)) == 3
 
 
+def test_neutral_repos_wear_the_ecosystem_mark():
+    ecosystem = mark("grafeo-ecosystem-mark-64-dark.svg", 0, 0, 1, 1).split(">", 1)[1]
+    for repo, key, eyebrow, name, tagline in HEADERS:
+        svg = render_repo_header(repo, replace(BY_KEY[key], eyebrow=eyebrow, name=name, tagline=tagline), "dark")
+        assert (ecosystem in svg) == (repo in NEUTRAL), repo
+
+
 def test_every_group_still_has_a_header_or_banner_key():
     assert {key for _, key, *_ in HEADERS} <= set(BY_KEY)
     assert {g.key for g in GROUPS} <= set(BY_KEY)
@@ -76,5 +83,5 @@ def test_kosmeo_header_draws_the_k_in_kosmeos_colours():
     for theme in THEMES:
         svg = render_repo_header("kosmeo", group, theme)
         assert "M36 24 L36 76 M36 50 L66 24 M36 50 L66 76" in svg, theme  # the K, not Grafeo's G
-        assert mark(f"kosmeo-mark-64-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1] in svg, theme  # in the logo's own teal
+        assert mark(f"kosmeo-mark-64-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1] in svg, theme  # in the logo's own green
     assert "https://raw.githubusercontent.com/GrafeoDB/kosmeo/main/.github/readme/header-dark.svg" in snippet("kosmeo")

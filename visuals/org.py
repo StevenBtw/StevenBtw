@@ -3,7 +3,7 @@
     uv run python -m visuals.org H:/GrafeoDB/.github
 
 Writes .github/readme/row-<repo>[-narrow]-{light,dark}.svg in that checkout and rewrites the block between the
-markers in its profile/README.md. Each row is in its project's identity (faces, tokens, mark) and links to its repo.
+markers in its profile/README.md. Each row is in its project's identity (faces, tokens, app icon) and links to its repo.
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ from dataclasses import replace
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from visuals import THEMES, document, frame, px, tokens
-from visuals.projects import GROUPS, Group, _body, _mark, _wrap
+from visuals import THEMES, document, frame, mark, px, tokens
+from visuals.projects import GROUPS, Group, _body, _wrap, family
 from visuals.readme import DARK, NARROW, NARROW_DARK, _replace
 from visuals.repo_headers import HEADERS, VARIANTS, WIDGET_MARKS
 from visuals.type import Typesetter
@@ -34,19 +34,19 @@ ORG = {
         (
             "grafeo-web",
             "GrafeoDB/grafeo-web",
-            "Grafeo in the browser through WebAssembly, with IndexedDB persistence. No backend.",
+            None,
             "npm install @grafeo-db/web",
         ),
         (
             "grafeo-server",
             "GrafeoDB/grafeo-server",
-            "Grafeo as a server: REST, GQL Wire Protocol and Bolt in one Rust binary.",
+            None,
             "docker pull grafeo/grafeo-server",
         ),
         (
             "grafeo-cuda",
             "GrafeoDB/grafeo-cuda",
-            "Graph algorithms on the GPU: triangle counting, BFS, PageRank and k-truss.",
+            None,
             "uv add grafeo-cuda",
         ),
         (
@@ -58,19 +58,19 @@ ORG = {
         (
             "graph-bench",
             "GrafeoDB/graph-bench",
-            "Embedded graph databases head to head; every answer is checked before it is timed.",
+            None,
             None,
         ),
         (
             "boltr",
             "GrafeoDB/boltr",
-            "The Bolt v5 wire protocol in pure Rust, so Neo4j drivers can connect.",
+            None,
             "cargo add boltr",
         ),
         (
             "gwp",
-            "GrafeoDB/gql-wire-protocol",
-            "A gRPC wire protocol for GQL (ISO/IEC 39075), with clients in 5 languages.",
+            "GrafeoDB/gwp",
+            None,
             "cargo add gwp",
         ),
     ],
@@ -128,7 +128,7 @@ def render_row(
     theme: str,
     width: int = 800,
 ) -> str:
-    """Mark, repo name in the project's mono, the description in its body face; the install command on the
+    """App icon (each widget has its own mark), repo name in the project's mono, the description in its body face; the install command on the
     right (wide) or as a last line (narrow)."""
     t = tokens(group.project)[theme]
     ts = Typesetter()
@@ -181,7 +181,7 @@ def render_row(
         0,
         draw(t, pad, mark_y, mark_size)
         if draw
-        else _mark(group, theme, t, pad, mark_y, mark_size),
+        else mark(f"{family(group, repo)}-icon.svg", pad, mark_y, mark_size, mark_size),
     )
     parts.insert(0, frame(width, height, t["border-strong"], px(t["radius-box"])))
     return document(width, height + GAP, f"{repo}: {desc}", "".join(parts), ts.defs())

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import re
 
-from visuals import THEMES
+from visuals import THEMES, mark
+from visuals.projects import NEUTRAL
 from visuals.org import ORG, END, START, render_row, rows, section
 from visuals.readme import _replace
 
@@ -32,3 +33,12 @@ def test_the_block_is_replaced_between_its_markers():
     readme = f"intro\n{START}\nold\n{END}\nafter"
     out = _replace(readme, START, END, section())
     assert "old" not in out and out.startswith("intro") and out.endswith("after")
+
+
+def test_rows_wear_their_projects_app_icon():
+    for group, name, _, desc, install in rows():
+        if group.key == "anywidgets":  # each widget keeps its own mark
+            continue
+        owner = "grafeo-ecosystem" if name in NEUTRAL else group.key
+        icon = mark(f"{owner}-icon.svg", 0, 0, 1, 1).split(">", 1)[1]
+        assert icon in render_row(group, name, desc, install, "dark"), name
