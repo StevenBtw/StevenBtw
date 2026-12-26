@@ -3,7 +3,7 @@
     uv run python -m visuals.org H:/GrafeoDB/.github
 
 Writes .github/readme/row-<repo>[-narrow]-{light,dark}.svg in that checkout and rewrites the block between the
-markers in its profile/README.md. Each row is in its project's identity (faces, tokens, app icon) and links to its repo.
+markers in its profile/README.md. Each row is in its project's identity (faces, tokens, mark) and links to its repo.
 """
 
 from __future__ import annotations
@@ -128,12 +128,12 @@ def render_row(
     theme: str,
     width: int = 800,
 ) -> str:
-    """App icon (each widget has its own mark), repo name in the project's mono, the description in its body face; the install command on the
+    """The small mark with solid nodes (each widget has its own), repo name in the project's mono, the description in its body face; the install command on the
     right (wide) or as a last line (narrow)."""
     t = tokens(group.project)[theme]
     ts = Typesetter()
     wide = width >= 600
-    pad, mark_size, body_size = 16, (36 if wide else 32), 14
+    pad, mark_size, body_size = 16, (44 if wide else 36), 14
     text_x = pad + mark_size + 16
     name_y = pad + 14
     lines = _wrap(
@@ -181,7 +181,7 @@ def render_row(
         0,
         draw(t, pad, mark_y, mark_size)
         if draw
-        else mark(f"{family(group, repo)}-icon.svg", pad, mark_y, mark_size, mark_size),
+        else mark(f"{family(group, repo)}-mark-64-solid-{theme}.svg", pad, mark_y, mark_size, mark_size),
     )
     parts.insert(0, frame(width, height, t["border-strong"], px(t["radius-box"])))
     return document(width, height + GAP, f"{repo}: {desc}", "".join(parts), ts.defs())
