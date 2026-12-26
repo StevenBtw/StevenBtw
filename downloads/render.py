@@ -11,8 +11,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
 
-from visuals import document, frame, px, tokens
-from visuals.projects import CHIP_GAP, CHIP_HEIGHT
+from visuals import document, px, tokens
+from visuals.projects import CHIP_GAP, CHIP_HEIGHT, PAD
 from visuals.type import Typesetter, measure, wrap
 
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -100,7 +100,6 @@ def render_card(stats: list[RegistryStat], updated: date, theme: str, width: int
     ink, muted = colors["text"], colors["muted"]
     ts = Typesetter()
     wide = width >= 600
-    pad = 24 if wide else 20
     body_size = 16 if wide else 15
     entries = in_card_order(stats)
     last30 = _known_sum(s.last30 for s in entries)
@@ -108,22 +107,21 @@ def render_card(stats: list[RegistryStat], updated: date, theme: str, width: int
 
     # One line: the total with "package downloads" beside it, the period and date in mono on the right.
     number = format_value(last30)
-    line_y = pad + 26
-    parts = [ts.text("hanken-600", number, pad, line_y, 32, ink, features=NUMBERS, role="big")]
-    label_x = pad + measure("hanken-600", number, 32, features=NUMBERS) + 10
+    line_y = PAD + 26
+    parts = [ts.text("hanken-600", number, 0, line_y, 32, ink, features=NUMBERS, role="big")]
+    label_x = measure("hanken-600", number, 32, features=NUMBERS) + 10
     parts.append(ts.text("hanken", LABEL, label_x, line_y, body_size, muted, role="label"))
     label_end = label_x + measure("hanken", LABEL, body_size)
-    stamp_inline = label_end + 24 + measure("plex-mono", stamp, 11, 1.4) <= width - pad
+    stamp_inline = label_end + 24 + measure("plex-mono", stamp, 11, 1.4) <= width
     if stamp_inline:
-        parts.append(ts.text("plex-mono", stamp, width - pad, line_y, 11, muted, "end", 1.4, role="foot"))
+        parts.append(ts.text("plex-mono", stamp, width, line_y, 11, muted, "end", 1.4, role="foot"))
     bar_y = line_y + 18
-    parts.append(_bar(entries, colors, pad, bar_y, width - 2 * pad))
-    height = bar_y + BAR_HEIGHT + pad
+    parts.append(_bar(entries, colors, 0, bar_y, width))
+    bottom = bar_y + BAR_HEIGHT
     if not stamp_inline:  # narrow: the period and date move under the bar
-        parts.append(ts.text("plex-mono", stamp, pad, height + 2, 11, muted, tracking=1.4, role="foot"))
-        height += 2 + pad - 6
-    height = round(height)
-    parts.insert(0, frame(width, height, colors["rule"], px(colors["radius"])))
+        bottom += 22
+        parts.append(ts.text("plex-mono", stamp, 0, bottom, 11, muted, tracking=1.4, role="foot"))
+    height = bottom + PAD
     return document(width, height, describe(entries, last30), "".join(parts), ts.defs())
 
 

@@ -110,13 +110,11 @@ def test_box_never_shows_all_time_numbers():
         assert all_time not in shown
 
 
-@pytest.mark.parametrize("theme", ["light", "dark"])
-def test_box_is_a_hairline_frame_in_the_profile_tokens(theme):
-    t = tokens("grond-st")[theme]
-    outline = ET.fromstring(render_card(STATS, DAY, theme)).find(f"{SVG}rect")
-    assert outline.get("fill") == "none"
-    assert outline.get("stroke") == t["border-strong"] and outline.get("stroke-width") == "1"
-    assert outline.get("rx") == t["radius-box"].removesuffix("px")
+@pytest.mark.parametrize("width", [800, 400])
+def test_box_has_no_frame_and_starts_at_the_column_edge(width):
+    svg = render_card(STATS, DAY, "light", width)
+    assert "stroke=" not in svg
+    assert float(runs(svg, "big")[0].get("data-x")) == 0
 
 
 def test_wide_stamp_shares_the_number_line_narrow_stamp_sits_under_the_bar():
@@ -162,7 +160,7 @@ def test_bar_rounds_only_its_outer_ends():
 def test_segments_use_true_proportions():
     widths = [float(w) for _, w, _ in bar(render_card(STATS, DAY, "light"))]
     assert widths[0] / widths[1] == pytest.approx(46_451 / 25_761, rel=0.01)  # PyPI, then crates.io
-    assert sum(widths) == pytest.approx(800 - 2 * 24 - 6 * BAR_GAP, abs=0.05)
+    assert sum(widths) == pytest.approx(800 - 6 * BAR_GAP, abs=0.05)
 
 
 def test_tiny_segments_are_drawn_at_the_minimum_width():
