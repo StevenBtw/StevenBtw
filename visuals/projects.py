@@ -93,10 +93,10 @@ GROUPS = (
     ),
 )
 
-# Name -> units per em of its wordmark file; solvOR is set a little larger, as its strokes are thinner. By name, so a repo header with another name (grafeo-memory) stays text.
+# Name -> units per em of its wordmark file. By name, so a repo header with another name (grafeo-memory) stays text.
 WORDMARKS = {
     "grafeo": 100, "grafeo ecosystem": 100, "grafeo web": 100, "grafeo server": 100, "grafeo ai": 100,
-    "kosmeo": 100, "noeo": 100, "solvor": 826,
+    "kosmeo": 100, "noeo": 100, "solvor": 100,
 }
 
 # Repos in the ecosystem's black and white instead of Grafeo's blue: what is built around the database.
@@ -172,8 +172,7 @@ def render_chip(group: Group, repo: Repo, theme: str) -> str:
 def _name(group: Group, ts: Typesetter, t: dict[str, str], theme: str, x: float, y: float, size: float, ink: str) -> str:
     key = group.name.lower()
     if key in WORDMARKS:
-        file = "solvor" if key == "solvor" else f"{key.replace(' ', '-')}-wordmark"
-        return wordmark(f"{file}-{theme}.svg", x, y, size / WORDMARKS[key])
+        return wordmark(f"{key.replace(' ', '-')}-wordmark-{theme}.svg", x, y, size / WORDMARKS[key])
     if group.heading is None:
         return _live(group.name, x, y, size, ink, t["font-heading"], weight=600)
     return ts.text(group.heading, group.name, x, y, size, ink, role="name")
@@ -215,8 +214,6 @@ def family(group: Group, repo: str = "") -> str:
 def _mark(group: Group, theme: str, t: dict[str, str], x: float, y: float, size: float, repo: str = "") -> str:
     if group.key == "deriva":
         return mark(f"deriva-{theme}.svg", x, y, size, size)
-    if group.key == "solvor":  # level sets, a search stepping in, the optimum in gold
-        return marks.solvor(t, x, y, size)
     if group.key == "anywidgets":  # graph, vector and ArchiMate in one slot
         return marks.trio(t, x, y, size)
-    return mark(f"{family(group, repo)}-mark-64-{theme}.svg", x, y, size, size)  # the letter on Grafeo's lace
+    return mark(f"{family(group, repo)}-mark-64-{theme}.svg", x, y, size, size)  # the letter on Grafeo's lace; solvOR's search

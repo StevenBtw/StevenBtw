@@ -236,8 +236,7 @@ def test_names_with_a_wordmark_are_drawn_with_it(key, theme):
     from visuals import mark
 
     svg = render_banner(next(g for g in GROUPS if g.key == key), theme)
-    file = "solvor" if key == "solvor" else f"{key}-wordmark"
-    paths = mark(f"{file}-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1]
+    paths = mark(f"{key}-wordmark-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1]
     assert paths in svg and runs(svg, "name") == []
 
 

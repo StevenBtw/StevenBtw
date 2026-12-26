@@ -1,5 +1,5 @@
 """Marks for the three anywidgets, in the anywidgets ink style: a 2px ring in a data colour over a 38% fill of
-the same colour on an opaque surface base, hairline connections; and solvOR's search mark. Each draws on a
+the same colour on an opaque surface base, hairline connections. Each draws on a
 64x64 grid at (x, y), scaled to `size`."""
 
 from __future__ import annotations
@@ -73,20 +73,3 @@ def trio(t: dict[str, str], x: float, y: float, size: float) -> str:
 
 
 BY_NAME = {"anywidget-graph": graph, "anywidget-vector": vector, "anywidget-archimate": archimate}
-
-
-def solvor(t: dict[str, str], x: float, y: float, size: float) -> str:
-    """solvOR: level sets of an objective as hairline ellipses, a dotted search stepping in, the optimum in gold
-    (the motif of solvor.ai's link preview)."""
-    out = ['<g transform="translate(36 36) rotate(-18)">']
-    for rx, ry in [(30, 20), (21, 14), (12, 8)]:
-        out.append(f'<ellipse rx="{rx}" ry="{ry}" fill="none" stroke="{t["border-strong"]}" stroke-width="1.6"/>')
-    out.append("</g>")
-    steps = [(4, 6), (15, 18), (24, 15), (30, 26), (36, 36)]
-    path = "M" + "L".join(f"{a} {b}" for a, b in steps)
-    out.append(f'<path d="{path}" fill="none" stroke="{t["muted-foreground"]}" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/>')
-    for a, b in steps[:-1]:
-        out.append(f'<circle cx="{a}" cy="{b}" r="3.2" fill="{t["surface"]}" stroke="{t["muted-foreground"]}" stroke-width="1.6"/>')
-    out.append(f'<circle cx="36" cy="36" r="9" fill="none" stroke="{t["primary"]}" stroke-width="1.6" opacity="0.55"/>')
-    out.append(f'<circle cx="36" cy="36" r="5.5" fill="{t["primary"]}"/>')
-    return _group(x, y, size, "".join(out))
