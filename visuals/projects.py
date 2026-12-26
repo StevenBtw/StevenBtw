@@ -75,10 +75,10 @@ GROUPS = (
         "https://kosmeo.dev",
         "instrument-500", "instrument", "jetbrains-mono",
     ),
-    Group(  # a placeholder: no website, and the repo is still private, so no link and no chips
+    Group(  # no website yet, so the banner links nowhere; the repo is private: visitors get a 404 until it is public
         "noeo", "noeo", "Local second brain · in development", "noeo",
         "One local graph of documents, mail, calendar, browsing and agent sessions.",
-        (), None, "instrument-500", "instrument", "jetbrains-mono",
+        repos("GrafeoDB", "noeo"), None, "instrument-500", "instrument", "jetbrains-mono",
     ),
     Group(
         "anywidgets", "anywidgets", "Notebook widgets", "anywidgets",
@@ -100,7 +100,7 @@ WORDMARKS = {
 }
 
 # Repos in the ecosystem's black and white instead of Grafeo's blue: what is built around the database.
-NEUTRAL = {"grafeo-cuda", "grafeo-ui", "graph-bench", "boltr", "gwp"}
+NEUTRAL = {"grafeo-ui", "graph-bench", "boltr", "gwp"}
 
 VARIANTS = {"": 800, "-narrow": 400}
 PAD = 10  # room above and below; no frame, so the mark and the text start at the README column's edges

@@ -222,11 +222,11 @@ def test_kosmeo_has_its_own_banner_after_grafeo_ai():
     assert "assets/project-kosmeo-dark.svg" in readme and "assets/repo-kosmeo-light.svg" in readme
 
 
-def test_noeo_is_a_placeholder_without_links():
+def test_noeo_has_a_chip_but_no_website():
     keys = [g.key for g in GROUPS]
     assert keys.index("noeo") == keys.index("kosmeo") + 1
     noeo = next(g for g in GROUPS if g.key == "noeo")
-    assert noeo.url is None and noeo.repos == ()  # no website, and the repo is private
+    assert noeo.url is None and [r.name for r in noeo.repos] == ["noeo"]
     assert "<p>\n\n</p>" not in section()
 
 
