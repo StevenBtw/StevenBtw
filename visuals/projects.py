@@ -99,8 +99,8 @@ WORDMARKS = {
     "kosmeo": 100, "noeo": 100, "solvor": 826,
 }
 
-# Repos in the ecosystem's black and white instead of Grafeo's blue: the organisation, and what any database can use.
-NEUTRAL = {"grafeodb", "graph-bench", "boltr", "gwp"}
+# Repos in the ecosystem's black and white instead of Grafeo's blue: what is built around the database.
+NEUTRAL = {"grafeo-cuda", "grafeo-ui", "graph-bench", "boltr", "gwp"}
 
 VARIANTS = {"": 800, "-narrow": 400}
 PAD = 10  # room above and below; no frame, so the mark and the text start at the README column's edges

@@ -24,10 +24,6 @@ BY_KEY = {g.key: g for g in GROUPS}
 HEADERS = [
     ("grafeo", "grafeo", "Graph (and vector) database", "Grafeo", "The embeddable graph database, written in Rust."),
     (
-        "grafeodb", "grafeo", "GitHub organisation", "Grafeo ecosystem",
-        "The embeddable graph database, and everything built around it.",
-    ),
-    (
         "grafeo-web", "grafeo", "In the browser", "Grafeo web",
         "Grafeo in the browser through WebAssembly, with IndexedDB persistence. No backend.",
     ),
@@ -91,7 +87,6 @@ HEADERS = [
 # header from the npm package (docs/header*.svg through jsDelivr, at a fixed version).
 REPO_PATHS = {
     "grafeo": "GrafeoDB/grafeo",
-    "grafeodb": "GrafeoDB/.github",
     "grafeo-web": "GrafeoDB/grafeo-web",
     "grafeo-server": "GrafeoDB/grafeo-server",
     "grafeo-cuda": "GrafeoDB/grafeo-cuda",
