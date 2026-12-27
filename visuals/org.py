@@ -47,11 +47,11 @@ CARDS_ANCHOR = "#user-content-repositories"
 # The grid, in reading order: (project, its link).
 PROJECTS = [
     (BY_KEY["grafeo"], "https://grafeo.dev"),
-    (BY_KEY["kosmeo"], "https://kosmeo.dev"),
     (BY_KEY["noeo"], "https://github.com/GrafeoDB/noeo"),  # visitors get a 404 until it is public
     (BY_KEY["grafeo-ai"], "https://grafeo.ai"),
-    (BY_KEY["anywidgets"], CARDS_ANCHOR),
+    (BY_KEY["kosmeo"], "https://kosmeo.dev"),
     (TOOLS, CARDS_ANCHOR),
+    (BY_KEY["anywidgets"], CARDS_ANCHOR),
 ]
 TILES = [
     ("Playground", "Query a graph in the browser, nothing to install.", "https://grafeo.dev/playground/"),
@@ -72,18 +72,14 @@ REPOS = [
         ("grafeo", "grafeo-cuda", "GrafeoDB/grafeo-cuda", None, "uv add grafeo-cuda"),
     ],
     [
-        ("kosmeo", "kosmeo", "GrafeoDB/kosmeo", None, "uv add kosmeo"),
         ("noeo", "noeo", "GrafeoDB/noeo", "A local second brain, in private development at the moment.", None),
+        ("kosmeo", "kosmeo", "GrafeoDB/kosmeo", None, "uv add kosmeo"),
     ],
     [
         ("grafeo-ai", "grafeo-memory", "GrafeoDB/grafeo-memory", None, "uv add grafeo-memory"),
         ("grafeo-ai", "grafeo-mcp", "GrafeoDB/grafeo-mcp", None, "uv add grafeo-mcp"),
         ("grafeo-ai", "grafeo-langchain", "GrafeoDB/grafeo-langchain", None, "uv add grafeo-langchain"),
         ("grafeo-ai", "grafeo-llamaindex", "GrafeoDB/grafeo-llamaindex", None, "uv add grafeo-llamaindex"),
-    ],
-    [
-        ("anywidgets", "anywidget-graph", "GrafeoDB/anywidget-graph", None, "uv add anywidget-graph"),
-        ("anywidgets", "anywidget-vector", "GrafeoDB/anywidget-vector", None, "uv add anywidget-vector"),
     ],
     [
         (
@@ -94,6 +90,10 @@ REPOS = [
         ("grafeo", "graph-bench", "GrafeoDB/graph-bench", None, None),
         ("grafeo", "boltr", "GrafeoDB/boltr", None, "cargo add boltr"),
         ("grafeo", "gwp", "GrafeoDB/gwp", None, "cargo add gwp"),
+    ],
+    [
+        ("anywidgets", "anywidget-graph", "GrafeoDB/anywidget-graph", None, "uv add anywidget-graph"),
+        ("anywidgets", "anywidget-vector", "GrafeoDB/anywidget-vector", None, "uv add anywidget-vector"),
     ],
 ]
 
