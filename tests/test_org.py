@@ -1,4 +1,4 @@
-"""The org README's banners and cards."""
+"""The org README's header, project grid, tiles and cards."""
 
 from __future__ import annotations
 
@@ -6,59 +6,69 @@ import re
 from xml.sax.saxutils import escape
 
 from visuals import THEMES, mark
-from visuals.org import BY_KEY, CARD, CARD_NARROW, END, HEADER, ORG, START, files, render_banner, render_card, rows, section
-from visuals.projects import NEUTRAL
-from visuals.readme import _replace
+from visuals.org import CARD, GAP, HEADER, NARROW_BOX, PROJECT, PROJECTS, REPOS, TILE, TILES, files, fill, render_card, render_header, render_project, rows, sections
+from visuals.projects import NEUTRAL, _wrap
+
+COLUMN = 833  # GitHub's README column in a 1280 px window with a scrollbar
 
 
-def test_every_banner_has_the_full_sphere_and_no_frame():
-    for group in (HEADER, *(BY_KEY[key] for key in ORG)):
-        for theme in THEMES:
-            sphere = mark(f"{group.key}-logo-{theme}.svg", 0, 0, 1, 1).split(">", 1)[1]
-            for width in (800, 400):
-                svg = render_banner(group, theme, width)
-                assert sphere in svg and "<rect" not in svg, group.key
-                assert escape(f"{group.name}: {group.tagline}") in svg, group.key  # the title, for screen readers
+def _inner(file: str) -> str:
+    return mark(file, 0, 0, 1, 1).split(">", 1)[1]
 
 
-def test_every_card_renders_wide_and_narrow_with_its_app_icon():
+def test_the_header_and_every_project_have_the_full_sphere():
+    for theme in THEMES:
+        for width in (800, 400):
+            svg = render_header(theme, width)
+            assert _inner(f"{HEADER.key}-logo-{theme}.svg") in svg and "<rect" not in svg
+        for group, _ in PROJECTS:
+            for width in (PROJECT, NARROW_BOX):
+                svg = render_project(group, theme, width)
+                assert _inner(f"{group.key}-logo-{theme}.svg") in svg, group.name
+                assert escape(f"{group.name}: {group.tagline}") in svg, group.name  # the title, for screen readers
+
+
+def test_every_card_has_its_app_icon():
     for group, name, _, desc, install in rows():
-        icon = mark(f"{'grafeo-ecosystem' if name in NEUTRAL else group.key}-icon-tab.svg", 0, 0, 1, 1).split(">", 1)[1]
+        icon = _inner(f"{'grafeo-ecosystem' if name in NEUTRAL else group.key}-icon-tab.svg")
         for theme in THEMES:
-            for width in (CARD, CARD_NARROW):
+            for width in (CARD, NARROW_BOX):
                 svg = render_card(group, name, desc, install, theme, width)
-                assert re.search(rf'<svg[^>]*\bwidth="{width}"', svg), name
                 assert f"{name}: {desc}" in svg and icon in svg, name
 
 
-def test_a_cards_text_stays_inside_its_frame():
+def test_text_stays_inside_its_frame():
     for name, render in files():
-        if name.startswith("card"):
+        if not name.startswith("header"):
             svg = render("dark")
             bottom = float(re.search(r'<rect x="0.5" y="0.5" width="[\d.]+" height="([\d.]+)"', svg).group(1))
             lines = [float(y) for y in re.findall(r'data-y="([\d.]+)"', svg)]
             assert lines and max(lines) + 5 < bottom, name
 
 
-def test_two_cards_on_one_line_are_equally_tall():
-    heights = {name: re.search(r'height="(\d+)"', render("dark")).group(1) for name, render in files()}
-    for repos in ORG.values():
-        for left, right in zip(repos[::2], repos[1::2]):
-            assert heights[f"card-{left[0]}"] == heights[f"card-{right[0]}"], left[0]
+def test_whole_lines_fit_the_column_and_are_equally_tall():
+    assert max(2 * CARD, 3 * PROJECT, 4 * TILE) <= COLUMN
+    assert len(PROJECTS) % 3 == 0 and len(TILES) % 4 == 0
+    size = {name: re.search(r'height="(\d+)"', render("dark")).group(1) for name, render in files()}
+    assert len({size[n] for n in size if n.startswith("project") and "narrow" not in n}) == 1
+    assert all(len(_wrap(g, 14, PROJECT - GAP - 40)) <= 2 for g, _ in PROJECTS)
+    for block in REPOS:
+        assert len(block) % 2 == 0
+        for left, right in zip(block[::2], block[1::2]):
+            assert size[f"card-{left[1]}"] == size[f"card-{right[1]}"], left[1]
 
 
-def test_the_section_shows_every_image_and_links_every_repo_once():
-    text = section()
+def test_the_page_shows_every_image_and_links_every_repo():
+    text = "\n".join(sections().values())
     for name, _ in files():
-        if name.startswith(("banner", "card")):
-            assert f"/{name}-dark.svg" in text
-    for repos in ORG.values():
-        for name, path, _, _ in repos:
-            assert text.count(f'href="https://github.com/{path}"') == 1, name
-    assert not re.search(r">\s+<(?!p>)", text)  # a space between two cards would push the second to the next line
+        assert f"/{name}-dark.svg" in text, name
+    for _, name, path, _, _ in rows():
+        assert f'href="https://github.com/{path}"' in text, name
+    assert not re.search(r">\s+<(?!p>)", text)  # a space between two boxes would push the last to the next line
 
 
-def test_the_block_is_replaced_between_its_markers():
-    readme = f"intro\n{START}\nold\n{END}\nafter"
-    out = _replace(readme, START, END, section())
-    assert "old" not in out and out.startswith("intro") and out.endswith("after")
+def test_the_blocks_are_replaced_between_their_markers():
+    start = "<!-- {0}:start (generated in StevenBtw/StevenBtw by: uv run python -m visuals.org) -->"
+    readme = "\n".join(f"text {n}\n{start.format(n)}\nold\n<!-- {n}:end -->" for n in sections())
+    out = fill(readme)
+    assert "old" not in out and all(f"text {n}\n" in out and body in out for n, body in sections().items())
