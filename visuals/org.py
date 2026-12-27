@@ -42,7 +42,8 @@ TOOLS = replace(
     tagline="React parts, a benchmark and two wire protocols around the database.",
     url=None,
 )
-CARDS_ANCHOR = "#repositories"  # where a project without a website leads: its cards further down the page
+# Where a project without a website leads: its cards further down. An organisation page only jumps to the real id.
+CARDS_ANCHOR = "#user-content-repositories"
 # The grid, in reading order: (project, its link).
 PROJECTS = [
     (BY_KEY["grafeo"], "https://grafeo.dev"),
