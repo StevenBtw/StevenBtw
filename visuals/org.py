@@ -27,7 +27,7 @@ CHANGES = {
     "grafeo-ai": {"tagline": "Memory for AI agents, with MCP, LangChain and LlamaIndex."},
     "kosmeo": {"tagline": "Graph layout in 2D and 3D, in Rust, WebAssembly, Python and React."},
     "noeo": {"tagline": "One local graph of documents, mail, calendar and agent sessions."},
-    "anywidgets": {"body": "instrument"},
+    "anywidgets": {"body": "instrument", "tagline": "Interactive graph and 3D vector viewers for Python notebooks."},  # ArchiMate is StevenBtw's
 }
 BY_KEY = {g.key: replace(g, **CHANGES.get(g.key, {})) for g in GROUPS}
 HEADER = replace(

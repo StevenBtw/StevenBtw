@@ -64,6 +64,7 @@ def test_the_page_shows_every_image_and_links_every_repo():
         assert f"/{name}-dark.svg" in text, name
     for _, name, path, _, _ in rows():
         assert f'href="https://github.com/{path}"' in text, name
+    assert "archimate" not in text.lower()  # that widget is on the StevenBtw profile, not in this organisation
     assert not re.search(r">\s+<(?!p>)", text)  # a space between two boxes would push the last to the next line
 
 
