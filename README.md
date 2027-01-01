@@ -113,14 +113,14 @@
   <img alt="Package downloads in the last 30 days: 118.3K across nine registries. PyPI counted without mirrors, from pypistats.org." src="assets/downloads-light.svg" width="100%">
 </picture>
 <p>
-<a href="https://crates.io/users/StevenBtw"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-crates-dark.svg"><img alt="crates.io: 47.6K downloads in the last 30 days" src="assets/registry-crates-light.svg"></picture></a>
-<a href="https://pypi.org/user/StevenBtw/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-pypi-dark.svg"><img alt="PyPI: 43.6K downloads in the last 30 days" src="assets/registry-pypi-light.svg"></picture></a>
-<a href="https://www.npmjs.com/org/grafeo-db"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-npm-dark.svg"><img alt="npm: 22.2K downloads in the last 30 days" src="assets/registry-npm-light.svg"></picture></a>
-<a href="https://hub.docker.com/r/grafeo/grafeo-server"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-docker-dark.svg"><img alt="Docker: 2.3K downloads in the last 30 days" src="assets/registry-docker-light.svg"></picture></a>
-<a href="https://github.com/GrafeoDB/grafeo/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-github-dark.svg"><img alt="GitHub: 1.4K downloads in the last 30 days" src="assets/registry-github-light.svg"></picture></a>
-<a href="https://www.nuget.org/packages/Grafeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-nuget-dark.svg"><img alt="NuGet: 568 downloads in the last 30 days" src="assets/registry-nuget-light.svg"></picture></a>
-<a href="https://pub.dev/packages/grafeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-pubdev-dark.svg"><img alt="pub.dev: 554 downloads in the last 30 days" src="assets/registry-pubdev-light.svg"></picture></a>
-<a href="https://jsr.io/@kosmeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-jsr-dark.svg"><img alt="JSR: 105 downloads in the last 30 days" src="assets/registry-jsr-light.svg"></picture></a>
+<a href="https://crates.io/users/StevenBtw"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-crates-dark.svg"><img alt="crates.io: 47.5K downloads in the last 30 days" src="assets/registry-crates-light.svg"></picture></a>
+<a href="https://pypi.org/user/StevenBtw/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-pypi-dark.svg"><img alt="PyPI: 43.1K downloads in the last 30 days" src="assets/registry-pypi-light.svg"></picture></a>
+<a href="https://www.npmjs.com/org/grafeo-db"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-npm-dark.svg"><img alt="npm: 22.9K downloads in the last 30 days" src="assets/registry-npm-light.svg"></picture></a>
+<a href="https://hub.docker.com/r/grafeo/grafeo-server"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-docker-dark.svg"><img alt="Docker: 2.2K downloads in the last 30 days" src="assets/registry-docker-light.svg"></picture></a>
+<a href="https://github.com/GrafeoDB/grafeo/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-github-dark.svg"><img alt="GitHub: 1.5K downloads in the last 30 days" src="assets/registry-github-light.svg"></picture></a>
+<a href="https://www.nuget.org/packages/Grafeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-nuget-dark.svg"><img alt="NuGet: 566 downloads in the last 30 days" src="assets/registry-nuget-light.svg"></picture></a>
+<a href="https://pub.dev/packages/grafeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-pubdev-dark.svg"><img alt="pub.dev: 555 downloads in the last 30 days" src="assets/registry-pubdev-light.svg"></picture></a>
+<a href="https://jsr.io/@kosmeo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-jsr-dark.svg"><img alt="JSR: 108 downloads in the last 30 days" src="assets/registry-jsr-light.svg"></picture></a>
 <a href="https://anaconda.org/conda-forge/solvor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/registry-conda-dark.svg"><img alt="conda: no 30-day number yet" src="assets/registry-conda-light.svg"></picture></a>
 </p>
 <!-- downloads:end -->
